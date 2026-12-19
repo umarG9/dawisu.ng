@@ -12,7 +12,7 @@ body{margin:0;font-family:Arial;background:#050A14;color:#fff;padding-bottom:85p
 .top b{font-size:22px} .top b span{color:#00E676} .top small{color:#aaa}
 .balance{background:linear-gradient(135deg,#00E676,#00a65c);margin:18px;border-radius:24px;padding:22px;color:#000;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,230,118,.35)}
 .balance::after{content:"💎";position:absolute;right:12px;top:8px;font-size:55px;opacity:.18}
-.balance h1{margin:6px 0;font-size:36px}
+.balance h1{margin:6px 0;font-size:30px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;padding:5px 18px;text-align:center}
 .box{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:18px 4px;cursor:pointer}
 .box div{font-size:30px} .box b{font-size:13px} .box small{font-size:11px;color:#888}
@@ -32,25 +32,50 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 </head>
 <body>
 
-<div class="top"><div><b>💎 DAWISU <span>💎</span></b><br><small>Powered by G9-GROUP • www.dawisu.ng</small></div><div style="font-size:20px">🔔</div></div>
+<div class="top"><div><b>💎 DAWISU <span>💎</span></b><br><small>Powered by G9-GROUP • www.dawisu.ng</small></div><div>🔔</div></div>
 
-<!-- HOME -->
 <div id="homePage">
-<div class="balance"><small>💎 DAWISU</small><h1>Welcome 👋</h1><p>Airtine • Data • NEPA • Local Market</p></div>
+<div class="balance"><small>💎 DAWISU</small><h1 id="welcomeText">Welcome 👋</h1><p>Airtel • Data • NEPA • Local Market</p></div>
+
+<!-- REGISTER REAL -->
+<div id="registerBox" class="card" style="border:2px solid #00E676">
+<h3>💎 Register da Number Wayarka</h3>
+<input id="reg_name" placeholder="Sunanka - Umar">
+<input id="reg_phone" placeholder="Phone Number - 090...">
+<button class="btn" onclick="registerUser()">Register - Free</button>
+<p id="regStatus" style="font-size:12px;color:#00E676"></p>
+</div>
+
+<!-- BUY FOR ME REAL -->
+<div id="buyBox" class="card hidden">
+<h3>🌐 Sayo Data / Kati a Layinka</h3>
+<p>👤 <b id="userNameShow"></b> • 📱 <b id="userPhoneShow" style="color:#00E676"></b></p>
+<select id="network2"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+<select id="service2"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
+<input id="phone2" placeholder="Phone / Meter Number - Idan na wani ne">
+<select id="amount2">
+<option value="100">₦100</option><option value="200">₦200</option><option value="500">₦500</option>
+<option value="1000">₦1,000 - 1.5GB</option><option value="2000">₦2,000 - 3GB</option><option value="5000">₦5,000 - 10GB</option><option value="10000">₦10,000</option>
+</select>
+<button class="btn" onclick="buyForMe()">Buy Now - Real API</button>
+<p id="buyStatus" style="font-size:12px;color:#aaa"></p>
+</div>
+
 <div class="grid">
-<div class="box" onclick="openService('Data')"><div>🌐</div><b>AIRTIME & DATA</b><br><small>MTN Airtel Glo 9mobile</small></div>
-<div class="box" onclick="openService('NEPA')"><div>💡</div><b>NEPA BILL</b><br><small>KEDCO Electricity</small></div>
+<div class="box" onclick="show('servicesPage')"><div>🌐</div><b>AIRTIME & DATA</b><br><small>MTN Airtel Glo</small></div>
+<div class="box" onclick="show('servicesPage')"><div>💡</div><b>NEPA BILL</b><br><small>KEDCO</small></div>
 <div class="box" onclick="show('marketPage')"><div>🛒</div><b>LOCAL MARKET</b><br><small>Buy & Sell</small></div>
 </div>
 <div style="padding:0 18px"><h3>💎 Local Market - Real Products</h3></div>
-<div id="marketList">Loading...</div>
+<div id="marketList">Loading real products...</div>
 </div>
 
-<!-- AIRTIME / DATA / NEPA -->
+<!-- SERVICES PAGE -->
 <div id="servicesPage" class="hidden">
-<div class="card"><h3 id="serviceTitle">🌐 Airtime & Data</h3>
+<div class="card"><h3>⚡ Airtime / Data / NEPA</h3>
+<p style="font-size:12px;color:#aaa">Idan ka yi Register, number ka zai cika kai tsaye. Idan na wani ne, saka number din a kasa.</p>
 <select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-<input id="phone" placeholder="Phone Number / Meter Number">
+<input id="phone" placeholder="Phone / Meter Number">
 <select id="service"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
 <select id="amount">
 <option value="100">₦100</option><option value="200">₦200</option><option value="500">₦500</option>
@@ -61,7 +86,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 </div>
 </div>
 
-<!-- MARKET -->
+<!-- MARKET PAGE -->
 <div id="marketPage" class="hidden">
 <div class="card"><h3>💎 Sell Your Product - Real Photo</h3>
 <input id="p_name" placeholder="Product Name">
@@ -77,11 +102,11 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 <div id="marketList2"></div>
 </div>
 
-<div class="footer">💎 <b>DAWISU</b> 💎<br>POWERED BY <b>G9-GROUP</b><br>www.dawisu.ng • OPay: 7035678779 Umar Muhammad</div>
+<div class="footer">💎 <b>DAWISU</b> 💎<br>POWERED BY <b>G9-GROUP</b><br>www.dawisu.ng • OPay: 7035678779 Umar Muhammad • WhatsApp: 09026133849</div>
 
 <div class="bottom">
 <button id="bHome" class="active" onclick="show('homePage')">🏠 Home</button>
-<button id="bService" onclick="show('servicesPage')">⚡ Airtime/Data</button>
+<button id="bService" onclick="show('servicesPage')">⚡ Services</button>
 <button id="bMarket" onclick="show('marketPage')">🛒 Market</button>
 </div>
 
@@ -98,42 +123,79 @@ function show(page){
   document.getElementById('bService').classList.toggle('active',page==='servicesPage');
   document.getElementById('bMarket').classList.toggle('active',page==='marketPage');
   if(page==='homePage'||page==='marketPage') loadProducts();
-}
-function openService(type){
-  show('servicesPage');
-  document.getElementById('service').value = type==='NEPA' ? 'NEPA - Electricity' : 'Data';
-  document.getElementById('serviceTitle').innerText = type==='NEPA' ? '💡 NEPA BILL - KEDCO' : '🌐 Airtime & Data';
-  if(type==='NEPA') document.getElementById('network').innerHTML='<option>KEDCO - Kano</option><option>PHCN - Abuja</option><option>IKEDC - Lagos</option>';
-  else document.getElementById('network').innerHTML='<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>';
-}
-
-// REAL API - Via Supabase Edge Function 'vtpass'
-async function buyReal(){
-  let net=document.getElementById('network').value, phone=document.getElementById('phone').value, serv=document.getElementById('service').value, amt=parseInt(document.getElementById('amount').value);
-  if(!phone){alert("Fill Phone / Meter Number");return;}
-  let serviceType = serv==="Data" ? "data" : serv==="Airtime" ? "airtime" : "electricity";
-  document.getElementById('apiStatus').innerText="Processing Real API via VTpass... Wait...";
-  let {data,error} = await supabase.functions.invoke('vtpass',{body:{service:serviceType,phone:phone,network:net,amount:amt,variation_code:""}});
-  if(error){ document.getElementById('apiStatus').innerText="Error: "+error.message; alert("API Error: "+error.message); return; }
-  document.getElementById('apiStatus').innerText="Result: "+JSON.stringify(data);
-  if(data && data.code==="000"){
-    alert("SUCCESS! Real "+serv+" sent to "+phone);
-    await supabase.from('orders').insert([{network:net,phone:phone,service:serviceType,amount:amt,status:'success'}]);
-  } else {
-    alert("VTpass says: "+JSON.stringify(data));
+  if(page==='servicesPage'){
+    let p=localStorage.getItem('dawisu_phone'); if(p) document.getElementById('phone').value=p;
   }
 }
 
-// REAL MARKET - Supabase Storage + Table
+// REGISTER REAL
+async function registerUser(){
+  let phone=document.getElementById('reg_phone').value.trim();
+  let name=document.getElementById('reg_name').value.trim();
+  if(!phone||!name){alert("Saka Sunanka da Number");return;}
+  let {error}=await supabase.from('users').insert([{phone:phone,name:name}]);
+  if(error && !error.message.includes('duplicate')){ alert(error.message); return; }
+  localStorage.setItem('dawisu_phone',phone);
+  localStorage.setItem('dawisu_name',name);
+  document.getElementById('regStatus').innerText="Register yayi! Barka da zuwa "+name;
+  showBuyBox(phone,name);
+}
+function showBuyBox(phone,name){
+  document.getElementById('registerBox').classList.add('hidden');
+  document.getElementById('buyBox').classList.remove('hidden');
+  document.getElementById('welcomeText').innerText="Welcome "+name+" 👋";
+  document.getElementById('userNameShow').innerText=name;
+  document.getElementById('userPhoneShow').innerText=phone;
+  document.getElementById('phone2').value=phone;
+}
+window.addEventListener('load',()=>{
+  let p=localStorage.getItem('dawisu_phone'); let n=localStorage.getItem('dawisu_name');
+  if(p&&n) showBuyBox(p,n);
+});
+
+// BUY REAL - VTPASS VIA EDGE FUNCTION
+async function buyForMe(){
+  let savedPhone=localStorage.getItem('dawisu_phone');
+  let phone=document.getElementById('phone2').value.trim()||savedPhone;
+  let net=document.getElementById('network2').value;
+  let serv=document.getElementById('service2').value;
+  let amt=parseInt(document.getElementById('amount2').value);
+  let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
+  document.getElementById('buyStatus').innerText="Processing Real API... Tura "+serv+" zuwa "+phone+"...";
+  let {data,error}=await supabase.functions.invoke('vtpass',{body:{service:serviceType,phone:phone,network:net,amount:amt,variation_code:""}});
+  if(error){document.getElementById('buyStatus').innerText="Error: "+error.message; return;}
+  if(data && data.code==="000"){
+    document.getElementById('buyStatus').innerText="SUCCESS! "+serv+" ya shiga "+phone;
+    alert("SUCCESS! "+serv+" ya shiga "+phone);
+    await supabase.from('orders').insert([{phone:phone,network:net,service:serviceType,amount:amt,status:'success'}]);
+  } else { document.getElementById('buyStatus').innerText="VTpass: "+JSON.stringify(data); alert(JSON.stringify(data)); }
+}
+async function buyReal(){
+  let phone=document.getElementById('phone').value.trim();
+  let net=document.getElementById('network').value;
+  let serv=document.getElementById('service').value;
+  let amt=parseInt(document.getElementById('amount').value);
+  if(!phone){alert("Saka Phone / Meter Number");return;}
+  let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
+  document.getElementById('apiStatus').innerText="Processing Real API...";
+  let {data,error}=await supabase.functions.invoke('vtpass',{body:{service:serviceType,phone:phone,network:net,amount:amt,variation_code:""}});
+  if(error){document.getElementById('apiStatus').innerText="Error: "+error.message; return;}
+  if(data && data.code==="000"){
+    alert("SUCCESS! "+serv+" ya shiga "+phone);
+    await supabase.from('orders').insert([{phone:phone,network:net,service:serviceType,amount:amt,status:'success'}]);
+  } else { document.getElementById('apiStatus').innerText=JSON.stringify(data); alert(JSON.stringify(data)); }
+}
+
+// MARKET REAL
 async function loadProducts(){
-  let {data,error} = await supabase.from('products').select('*').order('created_at',{ascending:false});
-  if(error){ document.getElementById('marketList').innerHTML="Error: "+error.message; return; }
+  let {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});
+  if(error){document.getElementById('marketList').innerHTML="Error: "+error.message;return;}
   let html="";
   data.forEach(p=>{
     let wa=p.whatsapp.startsWith('0')?'234'+p.whatsapp.slice(1):p.whatsapp;
     html+=`<div class="card"><img src="${p.image_url}"><h3>💎 ${p.name}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>📍 ${p.market}, ${p.city}</p><a href="https://wa.me/${wa}?text=${encodeURIComponent('Hello, I saw your '+p.name+' on DAWISU')}"><button class="btn">Order on WhatsApp</button></a></div>`;
   });
-  document.getElementById('marketList').innerHTML=html||"No product yet. Be first to post!";
+  document.getElementById('marketList').innerHTML=html||"No product yet. Be first!";
   let el=document.getElementById('marketList2'); if(el) el.innerHTML=html;
 }
 async function addProduct(){
@@ -143,12 +205,12 @@ async function addProduct(){
   document.getElementById('uploadStatus').innerText="Uploading real photo...";
   let fileName=Date.now()+"_"+file.name;
   let {error:upErr}=await supabase.storage.from('products').upload(fileName,file);
-  if(upErr){ alert("Upload failed: "+upErr.message); return; }
+  if(upErr){alert("Upload failed: "+upErr.message);return;}
   let {data:[STRIPPED]
   let image_url=urlData.publicUrl;
   let {error}=await supabase.from('products').insert([{name,price,market,city,whatsapp,image_url}]);
   if(error) alert(error.message);
-  else { alert("Posted! Real Photo Live!"); loadProducts(); show('homePage'); }
+  else {alert("Posted! Real Photo Live!"); loadProducts(); show('homePage');}
 }
 loadProducts();
 </script>
