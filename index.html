@@ -12,22 +12,27 @@ body{margin:0;font-family:Arial;background:#050A14;color:#fff;padding-bottom:85p
 .top b{font-size:22px} .top b span{color:#00E676} .top small{color:#aaa}
 .balance{background:linear-gradient(135deg,#00E676,#00a65c);margin:18px;border-radius:24px;padding:22px;color:#000;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,230,118,.35)}
 .balance::after{content:"💎";position:absolute;right:12px;top:8px;font-size:55px;opacity:.18}
-.balance h1{margin:6px 0;font-size:30px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;padding:5px 18px;text-align:center}
-.box{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:18px 4px;cursor:pointer}
-.box div{font-size:30px} .box b{font-size:13px} .box small{font-size:11px;color:#888}
+.balance h1{margin:6px 0;font-size:34px}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.btn-row button{flex:1;padding:12px;border:none;border-radius:14px;font-weight:bold;background:#000;color:#fff}
+.btn-row button:last-child{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:11px;padding:5px 18px;text-align:center}
+.box{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:16px 4px;cursor:pointer}
+.box div{font-size:27px} .box b{font-size:12px} .box small{font-size:10px;color:#888}
 .card{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:14px;margin:12px 18px;position:relative}
 .card::after{content:"💎";position:absolute;top:8px;right:10px;opacity:.4}
 .card img{width:100%;height:200px;object-fit:cover;border-radius:14px;border:1px solid #00E67633}
 .price{color:#00E676;font-weight:bold;font-size:18px}
 .btn{background:#00E676;color:#000;padding:13px;border:none;border-radius:14px;width:100%;font-weight:bold;margin-top:8px}
+.btn2{background:none;border:none;color:#00E676;margin-top:8px;width:100%}
 input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;border-radius:14px;background:#050A14;color:#fff}
 .hidden{display:none}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#050A14;display:flex;border-top:2px solid #00E676}
-.bottom button{flex:1;padding:14px;border:none;background:#050A14;color:#fff;font-weight:bold;font-size:12px}
+.bottom button{flex:1;padding:13px;border:none;background:#050A14;color:#fff;font-weight:bold;font-size:11px}
 .bottom button.active{color:#00E676}
 .footer{text-align:center;color:#888;font-size:11px;padding:22px;letter-spacing:2px}
 .footer b{color:#00E676}
+.bank{background:#050A14;border:1px dashed #00E676;padding:12px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -35,45 +40,57 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 <div class="top"><div><b>💎 DAWISU <span>💎</span></b><br><small>Powered by G9-GROUP • www.dawisu.ng</small></div><div>🔔</div></div>
 
 <div id="homePage">
-<div class="balance"><small>💎 DAWISU</small><h1 id="welcomeText">Welcome 👋</h1><p>Airtel • Data • NEPA • Local Market</p></div>
+<div class="balance">
+<small>💎 Wallet Balance - <span id="userNameTop">Guest</span></small>
+<h1>₦<span id="balanceShow">0.00</span> 👁️</h1>
+<p>DAWISU Wallet • OPay: 7035678779</p>
+<div class="btn-row"><button onclick="show('depositPage')">+ Deposit</button><button onclick="show('servicesPage')">Buy Now</button></div>
+</div>
 
-<!-- REGISTER REAL -->
 <div id="registerBox" class="card" style="border:2px solid #00E676">
-<h3>💎 Register da Number Wayarka</h3>
-<input id="reg_name" placeholder="Sunanka - Umar">
+<h3>💎 Register With Your Phone Number</h3>
+<div id="step1">
+<input id="reg_name" placeholder="Your Name - Umar">
 <input id="reg_phone" placeholder="Phone Number - 090...">
-<button class="btn" onclick="registerUser()">Register - Free</button>
+<button class="btn" onclick="sendOTP()">Send OTP - SMS</button>
+</div>
+<div id="step2" class="hidden">
+<p style="font-size:13px">We sent OTP to <b id="otpPhoneShow" style="color:#00E676"></b></p>
+<input id="otp_code" placeholder="Enter 6-digit OTP">
+<button class="btn" onclick="verifyOTP()">Verify OTP - Enter DAWISU</button>
+<button class="btn2" onclick="sendOTP()">Resend OTP</button>
+</div>
 <p id="regStatus" style="font-size:12px;color:#00E676"></p>
 </div>
 
-<!-- BUY FOR ME REAL -->
 <div id="buyBox" class="card hidden">
-<h3>🌐 Sayo Data / Kati a Layinka</h3>
-<p>👤 <b id="userNameShow"></b> • 📱 <b id="userPhoneShow" style="color:#00E676"></b></p>
+<h3>🌐 Buy Data / Airtime On Your Line</h3>
+<p>👤 <b id="userNameShow"></b> • 📱 <b id="userPhoneShow" style="color:#00E676"></b> • Balance: ₦<b id="balanceShow2">0</b></p>
 <select id="network2"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
 <select id="service2"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
-<input id="phone2" placeholder="Phone / Meter Number - Idan na wani ne">
+<input id="phone2" placeholder="Phone / Meter Number">
 <select id="amount2">
 <option value="100">₦100</option><option value="200">₦200</option><option value="500">₦500</option>
 <option value="1000">₦1,000 - 1.5GB</option><option value="2000">₦2,000 - 3GB</option><option value="5000">₦5,000 - 10GB</option><option value="10000">₦10,000</option>
 </select>
+<p style="font-size:12px;color:#aaa">Charges: ₦2 per transaction. Total will be Amount + ₦2.</p>
 <button class="btn" onclick="buyForMe()">Buy Now - Real API</button>
 <p id="buyStatus" style="font-size:12px;color:#aaa"></p>
 </div>
 
 <div class="grid">
-<div class="box" onclick="show('servicesPage')"><div>🌐</div><b>AIRTIME & DATA</b><br><small>MTN Airtel Glo</small></div>
-<div class="box" onclick="show('servicesPage')"><div>💡</div><b>NEPA BILL</b><br><small>KEDCO</small></div>
-<div class="box" onclick="show('marketPage')"><div>🛒</div><b>LOCAL MARKET</b><br><small>Buy & Sell</small></div>
+<div class="box" onclick="show('servicesPage')"><div>🌐</div><b>Data</b><br><small>Airtime & Data</small></div>
+<div class="box" onclick="show('servicesPage')"><div>💡</div><b>NEPA</b><br><small>Electricity Bill</small></div>
+<div class="box" onclick="show('depositPage')"><div>💰</div><b>Deposit</b><br><small>Add Money</small></div>
+<div class="box" onclick="show('marketPage')"><div>🛒</div><b>Market</b><br><small>Buy & Sell</small></div>
 </div>
 <div style="padding:0 18px"><h3>💎 Local Market - Real Products</h3></div>
 <div id="marketList">Loading real products...</div>
 </div>
 
-<!-- SERVICES PAGE -->
 <div id="servicesPage" class="hidden">
-<div class="card"><h3>⚡ Airtime / Data / NEPA</h3>
-<p style="font-size:12px;color:#aaa">Idan ka yi Register, number ka zai cika kai tsaye. Idan na wani ne, saka number din a kasa.</p>
+<div class="card"><h3>⚡ Airtime / Data / NEPA - Real API</h3>
+<p style="font-size:12px;color:#aaa">Your Balance: ₦<b id="balanceShow3">0</b> | Deposit to OPay 7035678779 first | Charges ₦2 per transaction</p>
 <select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
 <input id="phone" placeholder="Phone / Meter Number">
 <select id="service"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
@@ -86,7 +103,19 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 </div>
 </div>
 
-<!-- MARKET PAGE -->
+<div id="depositPage" class="hidden">
+<div class="card"><h3>💰 Deposit Money</h3>
+<p style="font-size:13px;color:#aaa">Step 1: Send money to this account ONLY. If you send to another account, money goes to that person, not DAWISU.</p>
+<div class="bank"><b style="color:#00E676">G9-GROUP / DAWISU</b><br>Bank: <b>OPay</b><br>Account Number: <b>7035678779</b><br>Account Name: <b>Umar Muhammad</b></div>
+<p style="font-size:13px;color:#aaa">Step 2: Enter amount you sent + Send Receipt</p>
+<input id="dep_amount" type="number" placeholder="Amount you sent - e.g. 5000">
+<button class="btn" onclick="confirmDeposit()">I Have Sent - Send Receipt on WhatsApp</button>
+<p style="font-size:12px;color:#aaa">After admin confirms, your Balance will update.</p>
+<h4>📜 My Deposit History</h4>
+<div id="depositHistory">Loading...</div>
+</div>
+</div>
+
 <div id="marketPage" class="hidden">
 <div class="card"><h3>💎 Sell Your Product - Real Photo</h3>
 <input id="p_name" placeholder="Product Name">
@@ -107,6 +136,7 @@ input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;borde
 <div class="bottom">
 <button id="bHome" class="active" onclick="show('homePage')">🏠 Home</button>
 <button id="bService" onclick="show('servicesPage')">⚡ Services</button>
+<button id="bDeposit" onclick="show('depositPage')">💰 Deposit</button>
 <button id="bMarket" onclick="show('marketPage')">🛒 Market</button>
 </div>
 
@@ -115,78 +145,124 @@ const SUPABASE_URL = "https://tolycrsnwolkilrxwlpw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvbHljcnNtd29sa2lybXh3bHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODk2MzAsImV4cCI6MjExMzI2NTYzMH0.yn4WUou2QC9y8Tk-A1fNSG-Bpw6WC23TlzlrcMYA4qw";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let ADMIN_WHATSAPP = "2349026133849";
+const CHARGES = 2;
 
 function show(page){
-  ['homePage','servicesPage','marketPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  ['homePage','servicesPage','depositPage','marketPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   document.getElementById(page).classList.remove('hidden');
   document.getElementById('bHome').classList.toggle('active',page==='homePage');
   document.getElementById('bService').classList.toggle('active',page==='servicesPage');
+  document.getElementById('bDeposit').classList.toggle('active',page==='depositPage');
   document.getElementById('bMarket').classList.toggle('active',page==='marketPage');
   if(page==='homePage'||page==='marketPage') loadProducts();
-  if(page==='servicesPage'){
-    let p=localStorage.getItem('dawisu_phone'); if(p) document.getElementById('phone').value=p;
-  }
+  if(page==='depositPage') loadDeposits();
+  if(page==='servicesPage'){ let p=localStorage.getItem('dawisu_phone'); if(p) document.getElementById('phone').value=p; }
 }
 
-// REGISTER REAL
-async function registerUser(){
+async function sendOTP(){
   let phone=document.getElementById('reg_phone').value.trim();
   let name=document.getElementById('reg_name').value.trim();
-  if(!phone||!name){alert("Saka Sunanka da Number");return;}
-  let {error}=await supabase.from('users').insert([{phone:phone,name:name}]);
-  if(error && !error.message.includes('duplicate')){ alert(error.message); return; }
+  if(!phone||!name){alert("Enter Name and Phone");return;}
+  document.getElementById('regStatus').innerText="Sending OTP to "+phone+"...";
+  let {error}=await supabase.functions.invoke('send-otp',{body:{phone:phone}});
+  if(error){alert("Error: "+error.message);return;}
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+  document.getElementById('otpPhoneShow').innerText=phone;
+  document.getElementById('regStatus').innerText="OTP sent! Check SMS.";
+}
+async function verifyOTP(){
+  let phone=document.getElementById('reg_phone').value.trim();
+  let name=document.getElementById('reg_name').value.trim();
+  let code=document.getElementById('otp_code').value.trim();
+  if(code.length!==6){alert("OTP is 6 digits");return;}
+  let {data,error}=await supabase.functions.invoke('verify-otp',{body:{phone:phone,code:code,name:name}});
+  if(error||!data.success){alert("Wrong OTP!");return;}
   localStorage.setItem('dawisu_phone',phone);
   localStorage.setItem('dawisu_name',name);
-  document.getElementById('regStatus').innerText="Register yayi! Barka da zuwa "+name;
-  showBuyBox(phone,name);
+  alert("Welcome to DAWISU "+name);
+  showBuyBox(phone,name); loadBalance();
 }
 function showBuyBox(phone,name){
   document.getElementById('registerBox').classList.add('hidden');
   document.getElementById('buyBox').classList.remove('hidden');
-  document.getElementById('welcomeText').innerText="Welcome "+name+" 👋";
+  document.getElementById('userNameTop').innerText=name;
   document.getElementById('userNameShow').innerText=name;
   document.getElementById('userPhoneShow').innerText=phone;
   document.getElementById('phone2').value=phone;
 }
 window.addEventListener('load',()=>{
   let p=localStorage.getItem('dawisu_phone'); let n=localStorage.getItem('dawisu_name');
-  if(p&&n) showBuyBox(p,n);
+  if(p&&n){ showBuyBox(p,n); loadBalance(); }
 });
 
-// BUY REAL - VTPASS VIA EDGE FUNCTION
+async function loadBalance(){
+  let phone=localStorage.getItem('dawisu_phone'); if(!phone) return;
+  let {data} = await supabase.from('deposits').select('amount').eq('phone',phone).eq('status','approved');
+  let total=0; if(data) data.forEach(d=> total+=Number(d.amount));
+  let {data:orders} = await supabase.from('orders').select('total_paid,amount').eq('phone',phone).eq('status','success');
+  let spent=0; if(orders) orders.forEach(o=> spent+=Number(o.total_paid || o.amount));
+  let bal = total - spent;
+  document.getElementById('balanceShow').innerText=bal.toLocaleString()+".00";
+  let b2=document.getElementById('balanceShow2'); if(b2) b2.innerText=bal.toLocaleString();
+  let b3=document.getElementById('balanceShow3'); if(b3) b3.innerText=bal.toLocaleString();
+}
+async function loadDeposits(){
+  let phone=localStorage.getItem('dawisu_phone'); if(!phone){document.getElementById('depositHistory').innerHTML="Register first to see deposits";return;}
+  let {data}=await supabase.from('deposits').select('*').eq('phone',phone).order('created_at',{ascending:false});
+  let html=""; if(data) data.forEach(d=>{ html+=`<div style="border:1px solid #1a2f4a;padding:10px;border-radius:12px;margin:6px 0">₦${d.amount} - <b style="color:${d.status==='approved'?'#00E676':'orange'}">${d.status}</b> - ${new Date(d.created_at).toLocaleDateString()}</div>`; });
+  document.getElementById('depositHistory').innerHTML=html||"No deposits yet";
+}
+async function confirmDeposit(){
+  let phone=localStorage.getItem('dawisu_phone'); let name=localStorage.getItem('dawisu_name')||"User";
+  let amt=document.getElementById('dep_amount').value;
+  if(!phone){alert("Register first with your phone");return;}
+  if(!amt){alert("Enter amount you sent");return;}
+  await supabase.from('deposits').insert([{phone:phone, amount:parseInt(amt), status:'pending'}]);
+  window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent("Hello DAWISU, I sent Deposit.\nName: "+name+"\nPhone: "+phone+"\nAmount: ₦"+amt+"\nTo OPay 7035678779 Umar Muhammad. Here is my receipt.")));
+  alert("Deposit recorded as PENDING. After admin confirms in OPay, your Balance will update.");
+  loadDeposits();
+}
+
 async function buyForMe(){
-  let savedPhone=localStorage.getItem('dawisu_phone');
-  let phone=document.getElementById('phone2').value.trim()||savedPhone;
+  let phone=document.getElementById('phone2').value.trim()||localStorage.getItem('dawisu_phone');
   let net=document.getElementById('network2').value;
   let serv=document.getElementById('service2').value;
   let amt=parseInt(document.getElementById('amount2').value);
+  let total = amt + CHARGES;
+  let balText = document.getElementById('balanceShow').innerText.replace(/[^0-9]/g,'');
+  let myBalance = parseInt(balText) || 0;
+  if(myBalance < total){ alert("Balance not enough! You need ₦"+total+" (₦"+amt+" + ₦"+CHARGES+" Charges). Balance: ₦"+myBalance+". Deposit to OPay 7035678779."); return; }
+  if(!confirm("Deduct ₦"+total+"?\n"+serv+": ₦"+amt+"\nCharges: ₦"+CHARGES+"\nTotal: ₦"+total+"\nTo: "+phone)){ return; }
+  document.getElementById('buyStatus').innerText="Processing Real API... Total ₦"+total;
   let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
-  document.getElementById('buyStatus').innerText="Processing Real API... Tura "+serv+" zuwa "+phone+"...";
   let {data,error}=await supabase.functions.invoke('vtpass',{body:{service:serviceType,phone:phone,network:net,amount:amt,variation_code:""}});
-  if(error){document.getElementById('buyStatus').innerText="Error: "+error.message; return;}
+  if(error){document.getElementById('buyStatus').innerText="Error: "+error.message;return;}
   if(data && data.code==="000"){
-    document.getElementById('buyStatus').innerText="SUCCESS! "+serv+" ya shiga "+phone;
-    alert("SUCCESS! "+serv+" ya shiga "+phone);
-    await supabase.from('orders').insert([{phone:phone,network:net,service:serviceType,amount:amt,status:'success'}]);
-  } else { document.getElementById('buyStatus').innerText="VTpass: "+JSON.stringify(data); alert(JSON.stringify(data)); }
+    alert("SUCCESS! "+serv+" delivered to "+phone+" | Charges ₦"+CHARGES);
+    await supabase.from('orders').insert([{phone:localStorage.getItem('dawisu_phone'),network:net,service:serviceType,amount:amt,charges:CHARGES,total_paid:total,status:'success'}]);
+    loadBalance();
+  } else {document.getElementById('buyStatus').innerText=JSON.stringify(data); alert(JSON.stringify(data));}
 }
 async function buyReal(){
   let phone=document.getElementById('phone').value.trim();
   let net=document.getElementById('network').value;
   let serv=document.getElementById('service').value;
   let amt=parseInt(document.getElementById('amount').value);
-  if(!phone){alert("Saka Phone / Meter Number");return;}
+  let total = amt + CHARGES;
+  let balText = document.getElementById('balanceShow').innerText.replace(/[^0-9]/g,'');
+  let myBalance = parseInt(balText) || 0;
+  if(myBalance < total){ alert("Balance not enough! You need ₦"+total+" (₦"+amt+" + ₦"+CHARGES+" Charges). Deposit to OPay 7035678779."); return; }
+  if(!confirm("Deduct ₦"+total+"?\n"+serv+": ₦"+amt+"\nCharges: ₦"+CHARGES)){ return; }
+  if(!phone){alert("Enter Phone / Meter");return;}
   let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
-  document.getElementById('apiStatus').innerText="Processing Real API...";
+  document.getElementById('apiStatus').innerText="Processing Real API... Total ₦"+total;
   let {data,error}=await supabase.functions.invoke('vtpass',{body:{service:serviceType,phone:phone,network:net,amount:amt,variation_code:""}});
-  if(error){document.getElementById('apiStatus').innerText="Error: "+error.message; return;}
-  if(data && data.code==="000"){
-    alert("SUCCESS! "+serv+" ya shiga "+phone);
-    await supabase.from('orders').insert([{phone:phone,network:net,service:serviceType,amount:amt,status:'success'}]);
-  } else { document.getElementById('apiStatus').innerText=JSON.stringify(data); alert(JSON.stringify(data)); }
+  if(error){document.getElementById('apiStatus').innerText="Error: "+error.message;return;}
+  if(data && data.code==="000"){alert("SUCCESS! "+serv+" delivered to "+phone+" | Charges ₦"+CHARGES); await supabase.from('orders').insert([{phone:localStorage.getItem('dawisu_phone')||phone,network:net,service:serviceType,amount:amt,charges:CHARGES,total_paid:total,status:'success'}]); loadBalance();}
+  else {document.getElementById('apiStatus').innerText=JSON.stringify(data); alert(JSON.stringify(data));}
 }
 
-// MARKET REAL
 async function loadProducts(){
   let {data,error}=await supabase.from('products').select('*').order('created_at',{ascending:false});
   if(error){document.getElementById('marketList').innerHTML="Error: "+error.message;return;}
@@ -212,7 +288,7 @@ async function addProduct(){
   if(error) alert(error.message);
   else {alert("Posted! Real Photo Live!"); loadProducts(); show('homePage');}
 }
-loadProducts();
+loadProducts(); loadBalance();
 </script>
 </body>
 </html>
