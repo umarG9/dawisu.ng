@@ -1,133 +1,188 @@
 <!DOCTYPE html>
-<html lang="ha">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAWISU - Wallet & Local Market by G9-GROUP</title>
+<title>DAWISU - Powered by G9-GROUP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f5f5f5;padding-bottom:80px}
-header{background:#0a7a42;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:24px} header p{margin:2px;font-size:13px;opacity:.9}
-.wallet{background:#fff;margin:15px;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0001;text-align:center}
-.wallet h2{margin:0;color:#0a7a42;font-size:28px}
-.tabs{display:flex;background:#fff;margin:0 15px;border-radius:10px;overflow:hidden}
-.tabs button{flex:1;padding:12px;border:none;background:#fff;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#0a7a42;color:#fff}
-.card{background:#fff;border-radius:12px;padding:12px;margin:15px;box-shadow:0 2px 8px #0001}
-.card img{width:100%;height:220px;object-fit:cover;border-radius:10px}
-.price{color:#0a7a42;font-weight:bold;font-size:18px}
-.btn{background:#25D366;color:#fff;padding:12px;border:none;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:5px}
-.btn-green{background:#0a7a42}
-input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;padding-bottom:90px;color:#fff;background:#050A14;background-image:radial-gradient(circle at 20% 10%,rgba(0,230,118,0.15) 0%,transparent 40%),radial-gradient(circle at 90% 30%,rgba(0,100,255,0.2) 0%,transparent 40%)}
+header{background:linear-gradient(135deg,#050A14,#0a1a2e);color:#fff;padding:20px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #00E676}
+header h1{margin:0;font-size:27px;letter-spacing:2px} header h1 span{color:#00E676}
+header p{margin:2px;font-size:13px;color:#00E676}
+.g9{font-size:11px;color:#aaa;letter-spacing:3px;margin-top:5px}
+.wallet{background:linear-gradient(135deg,#0a1a2e,#050A14);margin:15px;border-radius:16px;padding:18px;text-align:center;border:1px solid #00E676;box-shadow:0 0 20px rgba(0,230,118,0.3);position:relative;overflow:hidden}
+.wallet::before{content:"💎";position:absolute;right:10px;top:5px;font-size:40px;opacity:.2}
+.wallet h2{margin:0;color:#00E676;font-size:30px}
+.card{background:#0a1a2e;border-radius:14px;padding:12px;margin:15px;border:1px solid #1a2f4a;box-shadow:0 4px 15px rgba(0,0,0,0.4);position:relative}
+.card::after{content:"💎";position:absolute;top:8px;right:10px;font-size:18px;opacity:.5}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:10px;border:1px solid #00E67633}
+.price{color:#00E676;font-weight:bold;font-size:19px}
+.btn{background:#00E676;color:#000;padding:12px;border:none;border-radius:10px;width:100%;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn-green{background:#00E676;color:#000;box-shadow:0 0 12px #00E67688}
+.btn-outline{background:transparent;color:#00E676;border:1px solid #00E676}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #1a2f4a;border-radius:10px;background:#050A14;color:#fff}
+input::placeholder{color:#888}
 .cat{display:flex;gap:8px;overflow-x:auto;padding:0 15px}
-.cat button{white-space:nowrap;padding:8px 14px;border:1px solid #0a7a42;border-radius:20px;background:#fff;color:#0a7a42}
+.cat button{white-space:nowrap;padding:8px 14px;border:1px solid #00E676;border-radius:20px;background:#0a1a2e;color:#00E676}
 .hidden{display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #eee}
-.bottom button{flex:1;padding:14px;border:none;background:#fff;font-weight:bold}
-.bottom button.active{color:#0a7a42}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px}
+.service-box{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
+.service-box.active{border:2px solid #00E676;box-shadow:0 0 12px #00E67688}
+.service-box b{color:#00E676}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#050A14;display:flex;border-top:2px solid #00E676}
+.bottom button{flex:1;padding:13px;border:none;background:#050A14;color:#fff;font-weight:bold;font-size:12px}
+.bottom button.active{color:#00E676}
+.footer{text-align:center;padding:20px;color:#888;font-size:12px}
+.footer b{color:#00E676;letter-spacing:2px}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🛒 DAWISU</h1>
-<p>Wallet • Data • Local Market</p>
+<h1>💎 DAWISU <span>💎</span></h1>
+<p>Wallet • Data • DSTV • Local Market</p>
+<div class="g9">POWERED BY G9-GROUP</div>
 </header>
 
-<!-- WALLET REAL -->
 <div class="wallet">
-<p style="margin:0;color:#888">Wallet Balance (Real - Supabase)</p>
+<p style="margin:0;color:#aaa;font-size:13px">💎 Wallet Balance - REAL</p>
 <h2 id="balance">₦0</h2>
-<p style="font-size:12px;color:#888" id="userInfo">Ana loda...</p>
-<button class="btn btn-green" onclick="showPage('walletPage')">Cika Wallet / Siyan Data</button>
+<p style="font-size:12px;color:#888" id="userInfo">Loading...</p>
+<button class="btn btn-green" onclick="showPage('servicesPage')">Buy Airtime / Data / DSTV</button>
 </div>
 
-<!-- SEARCH -->
-<div style="padding:0 15px"><input id="search" placeholder="Nemo kaya... Atamfa, Wayar Hannu..." oninput="nemo()"></div>
+<!-- SERVICES GRID -->
+<div class="grid">
+<div class="service-box" onclick="openService('airtime')"><div style="font-size:28px">📱</div><b>Airtime</b><br><small>MTN, Airtel, Glo</small></div>
+<div class="service-box" onclick="openService('data')"><div style="font-size:28px">🌐</div><b>Data</b><br><small>All Networks</small></div>
+<div class="service-box" onclick="openService('dstv')"><div style="font-size:28px">📺</div><b>DSTV / GOTV</b><br><small>Subscribe</small></div>
+<div class="service-box" onclick="openService('electricity')"><div style="font-size:28px">💡</div><b>Electricity</b><br><small>PHCN / KEDCO</small></div>
+</div>
+
+<div style="padding:0 15px"><input id="search" placeholder="Search products... Atamfa, Phone..." oninput="searchProducts()"></div>
 <div class="cat">
-<button onclick="filterCat('')">Duka</button>
-<button onclick="filterCat('Shadda')">Shadda</button>
-<button onclick="filterCat('Wayar')">Wayar Hannu</button>
-<button onclick="filterCat('Abinci')">Abinci</button>
-<button onclick="filterCat('Gida')">Kayan Gida</button>
+<button onclick="filterCat('')">All 💎</button>
+<button onclick="filterCat('Shadda')">Fashion</button>
+<button onclick="filterCat('Phone')">Phones</button>
+<button onclick="filterCat('Food')">Food</button>
+<button onclick="filterCat('Home')">Home Items</button>
 </div>
 
 <!-- MARKET PAGE -->
 <div id="marketPage">
 <div class="card">
-<h3>➕ Saka Kayanka - Kyauta</h3>
-<input id="p_name" placeholder="Sunan Kaya">
-<input id="p_price" type="number" placeholder="Farashi ₦">
-<input id="p_market" placeholder="Kasuwa - Kantin Kwari">
-<select id="p_city"><option>Kano</option><option>Abuja</option><option>Kaduna</option><option>Katsina</option><option>Legas</option></select>
-<input id="p_whatsapp" placeholder="WhatsApp - 080...">
+<h3>💎 Sell Your Product - Free</h3>
+<input id="p_name" placeholder="Product Name - e.g. Atamfa">
+<input id="p_price" type="number" placeholder="Price ₦ - e.g. 8500">
+<input id="p_market" placeholder="Market - e.g. Kantin Kwari">
+<select id="p_city"><option>Kano</option><option>Abuja</option><option>Kaduna</option><option>Katsina</option><option>Lagos</option></select>
+<input id="p_whatsapp" placeholder="WhatsApp Number - 080...">
 <input id="p_image" type="file" accept="image/*">
-<button class="btn btn-green" onclick="sakaKaya()">Saka Kaya Yanzu - REAL</button>
+<button class="btn btn-green" onclick="addProduct()">Post Product Now - REAL</button>
 </div>
-<div id="list">Ana loda kaya na gaske daga Supabase...</div>
+<div id="list">Loading real products from Supabase...</div>
 </div>
 
-<!-- WALLET / VTPASS PAGE -->
-<div id="walletPage" class="hidden">
+<!-- SERVICES PAGE - AIRTIME / DATA / DSTV / ELECTRICITY -->
+<div id="servicesPage" class="hidden">
 <div class="card">
-<h3>📱 Siyan Airtime / Data - VTpass</h3>
+<h3 id="serviceTitle">📱 Buy Airtime</h3>
+<label>Network / Provider</label>
 <select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-<input id="phone" placeholder="Number - 080...">
-<select id="service"><option value="airtime">Airtime</option><option value="data">Data</option></select>
-<input id="amount" type="number" placeholder="Nawa? Misali 1000">
-<button class="btn btn-green" onclick="siyanData()">Siya Yanzu</button>
-<p style="font-size:12px;color:#888">Don VTpass Live ya yi aiki, sai ka saka Live API Keys a Supabase Edge Function. Yanzu yana adana Order din a Database na gaske.</p>
+<label id="phoneLabel">Phone Number</label>
+<input id="phone" placeholder="Phone Number / Smartcard Number / Meter Number">
+<label>Service</label>
+<select id="service" onchange="changeService()">
+<option value="airtime">Airtime</option>
+<option value="data">Data Bundle</option>
+<option value="dstv">DSTV Subscription</option>
+<option value="gotv">GOTV Subscription</option>
+<option value="startimes">Startimes</option>
+<option value="electricity">Electricity - KEDCO / PHCN</option>
+</select>
+<label>Package / Amount</label>
+<select id="package">
+<option value="1000">₦1,000</option>
+<option value="2000">₦2,000</option>
+<option value="5000">₦5,000</option>
+<option value="10000">₦10,000</option>
+</select>
+<input id="amount" type="number" placeholder="Or type amount - e.g. 1500">
+<button class="btn btn-green" onclick="buyService()">Pay Now - REAL ORDER</button>
+<p style="font-size:12px;color:#aaa">Order is saved in Real Database. VTpass Live will process it automatically in the next step.</p>
 </div>
 <div class="card">
-<h3>🧾 Orders Dina</h3>
-<div id="orders">Babu order tukuna</div>
+<h3>🧾 My Orders</h3>
+<div id="orders">No orders yet</div>
 </div>
+</div>
+
+<div class="footer">
+💎 <b>DAWISU</b> 💎<br>
+POWERED BY <b>G9-GROUP</b><br>
+© 2026 G9-GROUP. All Rights Reserved.
 </div>
 
 <div class="bottom">
-<button id="btnMarket" class="active" onclick="showPage('marketPage')">🛒 Market</button>
-<button id="btnWallet" onclick="showPage('walletPage')">💰 Wallet</button>
+<button id="btnMarket" class="active" onclick="showPage('marketPage')">💎 Market</button>
+<button id="btnServices" onclick="showPage('servicesPage')">⚡ Services</button>
+<button onclick="showPage('servicesPage')">💰 Wallet</button>
 </div>
 
 <script>
-// === REAL SUPABASE CONFIG - NAKA ===
 const SUPABASE_URL = "https://tolycrsnwolkilrxwlpw.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvbHljcnNtd29sa2lybXh3bHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2ODk2MzAsImV4cCI6MjExMzI2NTYzMH0.yn4WUou2QC9y8Tk-A1fNSG-Bpw6WC23TlzlrcMYA4qw";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 let allProducts = [];
 let myUserId = localStorage.getItem('dawisu_user') || 'user_' + Date.now();
 localStorage.setItem('dawisu_user', myUserId);
-document.getElementById('userInfo').innerText = "ID: " + myUserId;
+document.getElementById('userInfo').innerText = "ID: " + myUserId + " | Powered by G9-GROUP";
 
-// --- SHOW PAGE ---
 function showPage(p){
   document.getElementById('marketPage').classList.add('hidden');
-  document.getElementById('walletPage').classList.add('hidden');
+  document.getElementById('servicesPage').classList.add('hidden');
   document.getElementById(p).classList.remove('hidden');
   document.getElementById('btnMarket').classList.toggle('active', p==='marketPage');
-  document.getElementById('btnWallet').classList.toggle('active', p==='walletPage');
-  if(p==='walletPage') lodaOrders();
+  document.getElementById('btnServices').classList.toggle('active', p==='servicesPage');
+  if(p==='servicesPage') loadOrders();
 }
-
-// --- MARKET REAL ---
-async function lodaKaya(){
+function openService(type){
+  showPage('servicesPage');
+  if(type==='airtime'){ document.getElementById('service').value='airtime'; document.getElementById('serviceTitle').innerText='📱 Buy Airtime'; }
+  if(type==='data'){ document.getElementById('service').value='data'; document.getElementById('serviceTitle').innerText='🌐 Buy Data Bundle'; }
+  if(type==='dstv'){ document.getElementById('service').value='dstv'; document.getElementById('serviceTitle').innerText='📺 DSTV / GOTV Subscription'; }
+  if(type==='electricity'){ document.getElementById('service').value='electricity'; document.getElementById('serviceTitle').innerText='💡 Electricity Bill'; }
+  changeService();
+}
+function changeService(){
+  let s = document.getElementById('service').value;
+  let net = document.getElementById('network');
+  let phoneLabel = document.getElementById('phoneLabel');
+  let pkg = document.getElementById('package');
+  if(s==='dstv'){ net.innerHTML='<option>DSTV</option><option>GOTV</option>'; phoneLabel.innerText='Smartcard Number'; pkg.innerHTML='<option value="15000">DSTV Premium - ₦15,000</option><option value="10500">DSTV Compact Plus - ₦10,500</option><option value="7900">DSTV Compact - ₦7,900</option><option value="5800">GOTV Max - ₦5,800</option><option value="3500">GOTV Jolli - ₦3,500</option>'; }
+  else if(s==='gotv'){ net.innerHTML='<option>GOTV</option>'; phoneLabel.innerText='Smartcard Number'; pkg.innerHTML='<option value="5800">GOTV Max - ₦5,800</option><option value="3500">GOTV Jolli - ₦3,500</option>'; }
+  else if(s==='electricity'){ net.innerHTML='<option>KEDCO - Kano</option><option>PHCN - Abuja</option><option>IKEDC - Lagos</option><option>EKEDC</option>'; phoneLabel.innerText='Meter Number'; pkg.innerHTML='<option value="5000">₦5,000</option><option value="10000">₦10,000</option><option value="20000">₦20,000</option>'; }
+  else if(s==='data'){ net.innerHTML='<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>'; phoneLabel.innerText='Phone Number'; pkg.innerHTML='<option value="1000">1.5GB - ₦1,000</option><option value="2000">3GB - ₦2,000</option><option value="3000">5GB - ₦3,000</option><option value="5000">10GB - ₦5,000</option>'; }
+  else { net.innerHTML='<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>'; phoneLabel.innerText='Phone Number'; pkg.innerHTML='<option value="1000">₦1,000</option><option value="2000">₦2,000</option><option value="5000">₦5,000</option><option value="10000">₦10,000</option>'; }
+}
+async function loadProducts(){
   let { data, error } = await supabase.from('products').select('*').order('created_at',{ascending:false});
   if(error){ document.getElementById('list').innerHTML = "Error: "+error.message; return; }
-  allProducts = data; nunaKaya(data);
+  allProducts = data; showProducts(data);
 }
-function nunaKaya(data){
+function showProducts(data){
   let html="";
   data.forEach(p=>{
     let wa = p.whatsapp.startsWith('0') ? '234'+p.whatsapp.slice(1) : p.whatsapp;
-    html+=`<div class="card"><img src="${p.image_url || 'https://via.placeholder.com/400x220?text=DAWISU'}"><h3>${p.name}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>📍 ${p.market}, ${p.city}</p><a href="https://wa.me/${wa}?text=${encodeURIComponent('Sannu, na ga '+p.name+' naka a DAWISU - ₦'+p.price)}"><button class="btn">Order a WhatsApp</button></a></div>`;
+    html+=`<div class="card"><img src="${p.image_url || 'https://via.placeholder.com/400x220?text=DAWISU+💎'}"><h3>💎 ${p.name}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>📍 ${p.market}, ${p.city}</p><a href="https://wa.me/${wa}?text=${encodeURIComponent('Hello, I saw your '+p.name+' on DAWISU - ₦'+p.price)}"><button class="btn">Order on WhatsApp</button></a></div>`;
   });
-  document.getElementById('list').innerHTML = html || "Babu kaya tukuna. Ka zama na farko!";
+  document.getElementById('list').innerHTML = html || "No products yet. Be the first to post!";
 }
-async function sakaKaya(){
+async function addProduct(){
   let name=document.getElementById('p_name').value, price=document.getElementById('p_price').value, market=document.getElementById('p_market').value, city=document.getElementById('p_city').value, whatsapp=document.getElementById('p_whatsapp').value, file=document.getElementById('p_image').files[0];
-  if(!name||!price||!whatsapp){alert("Cika Sunan Kaya, Farashi da WhatsApp");return;}
+  if(!name||!price||!whatsapp){alert("Please fill Product Name, Price and WhatsApp");return;}
   let image_url="";
   if(file){
     let fn=Date.now()+"_"+file.name;
@@ -135,29 +190,24 @@ async function sakaKaya(){
     if(!error){ let {data}=supabase.storage.from('products').getPublicUrl(fn); image_url=data.publicUrl; }
   }
   let {error}=await supabase.from('products').insert([{name,price,market,city,whatsapp,image_url}]);
-  if(error) alert(error.message); else {alert("An saka kaya REAL! Kowa zai gani"); lodaKaya();}
+  if(error) alert(error.message); else {alert("Product Posted REAL! 💎"); loadProducts();}
 }
-function nemo(){ let q=document.getElementById('search').value.toLowerCase(); nunaKaya(allProducts.filter(p=>p.name.toLowerCase().includes(q)||p.city.toLowerCase().includes(q))); }
-function filterCat(c){ if(!c) nunaKaya(allProducts); else nunaKaya(allProducts.filter(p=>p.name.toLowerCase().includes(c.toLowerCase()))); }
-
-// --- WALLET / ORDERS REAL - Ana adanawa a Supabase ---
-async function siyanData(){
-  let network=document.getElementById('network').value, phone=document.getElementById('phone').value, service=document.getElementById('service').value, amount=document.getElementById('amount').value;
-  if(!phone||!amount){alert("Cika Number da Nawa");return;}
-  // Ajiye order a Supabase - REAL DATABASE
-  // Dole ka yi table 'orders' a Supabase kamar yadda muka yi products
+function searchProducts(){ let q=document.getElementById('search').value.toLowerCase(); showProducts(allProducts.filter(p=>p.name.toLowerCase().includes(q)||p.city.toLowerCase().includes(q))); }
+function filterCat(c){ if(!c) showProducts(allProducts); else showProducts(allProducts.filter(p=>p.name.toLowerCase().includes(c.toLowerCase()))); }
+async function buyService(){
+  let network=document.getElementById('network').value, phone=document.getElementById('phone').value, service=document.getElementById('service').value, amount=document.getElementById('amount').value || document.getElementById('package').value;
+  if(!phone||!amount){alert("Please fill Number and Amount");return;}
   let {error}=await supabase.from('orders').insert([{user_id:myUserId, network, phone, service, amount, status:'pending'}]);
-  if(error){ alert("Yi table 'orders' a Supabase tukuna: "+error.message); return; }
-  alert("Order ya shiga! Za mu hada shi da VTpass Live a mataki na gaba");
-  lodaOrders();
+  if(error){ alert("Create 'orders' table in Supabase first."); return; }
+  alert("Order Saved REAL! Powered by G9-GROUP"); loadOrders();
 }
-async function lodaOrders(){
+async function loadOrders(){
   let {data}=await supabase.from('orders').select('*').eq('user_id',myUserId).order('created_at',{ascending:false});
   if(!data) return;
-  document.getElementById('orders').innerHTML = data.map(o=>`<p>${o.network} ${o.service} - ₦${o.amount} - ${o.phone} - <b>${o.status}</b></p>`).join('') || "Babu order";
+  document.getElementById('orders').innerHTML = data.map(o=>`<p>${o.network} ${o.service} - ₦${o.amount} - ${o.phone} - <b>${o.status}</b></p>`).join('') || "No orders yet";
 }
-
-lodaKaya();
+loadProducts();
+changeService();
 </script>
 </body>
 </html>
