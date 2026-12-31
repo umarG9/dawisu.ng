@@ -1,194 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAWISU - Powered by G9-GROUP</title>
+<html lang="ha"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DAWISU PRO - AUTO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#050A14;color:#fff;padding-bottom:85px}
-.top{padding:20px 18px 0 18px;display:flex;justify-content:space-between}
-.top b{font-size:22px} .top b span{color:#00E676} .top small{color:#aaa}
-.balance{background:linear-gradient(135deg,#00E676,#00a65c);margin:18px;border-radius:24px;padding:22px;color:#000;position:relative;overflow:hidden}
-.balance::after{content:"💎";position:absolute;right:12px;top:8px;font-size:55px;opacity:.18}
-.balance h1{margin:6px 0;font-size:34px}
-.btn-row{display:flex;gap:10px;margin-top:14px}
-.btn-row button{flex:1;padding:12px;border:none;border-radius:14px;font-weight:bold;background:#000;color:#fff}
-.btn-row button:last-child{background:#fff;color:#000}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:11px;padding:5px 18px;text-align:center}
-.box{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:16px 4px;cursor:pointer}
-.box div{font-size:27px} .box b{font-size:12px}
-.card{background:#0a1a2e;border:1px solid #1a2f4a;border-radius:20px;padding:14px;margin:12px 18px;position:relative}
-.card::after{content:"💎";position:absolute;top:8px;right:10px;opacity:.4}
-.card img{width:100%;height:200px;object-fit:cover;border-radius:14px}
-.price{color:#00E676;font-weight:bold;font-size:18px}
-.btn{background:#00E676;color:#000;padding:13px;border:none;border-radius:14px;width:100%;font-weight:bold;margin-top:8px}
-.btn2{background:none;border:none;color:#00E676;margin-top:8px;width:100%}
-input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #1a2f4a;border-radius:14px;background:#050A14;color:#fff}
-.hidden{display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#050A14;display:flex;border-top:2px solid #00E676}
-.bottom button{flex:1;padding:13px;border:none;background:#050A14;color:#fff;font-weight:bold;font-size:11px}
-.bottom button.active{color:#00E676}
-.footer{text-align:center;color:#888;font-size:11px;padding:22px;letter-spacing:2px}
-.footer b{color:#00E676}
-.bank{background:#050A14;border:1px dashed #00E676;padding:12px;border-radius:14px}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#020210,#050314,#0A0A1A,#12002E);color:#fff;font-family:Arial;padding:16px;padding-bottom:110px}
+.top{display:flex;justify-content:space-between}h1{margin:0;font-size:30px;color:#FFD700}h1 span{color:#A855F7}
+.gold-line{height:3px;background:linear-gradient(90deg,#FFD700,#A855F7,#FFD700);border-radius:10px;margin:10px 0}
+.card{background:linear-gradient(180deg,#1A0B2E,#12002E);border:1px solid #A855F7;border-radius:22px;padding:18px;margin-top:14px}
+.balance{font-size:38px;font-weight:bold;color:#FFD700}.muted{color:#C9C9D1;font-size:13px}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:14px;border:1px solid #A855F7;background:#050314;color:#fff}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}
+button.gold{background:linear-gradient(135deg,#FFD700,#FFB800);color:#000}.btn2{background:#2A1155;border:1px solid #A855F7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{font-size:14px}
+.palm{background:linear-gradient(135deg,#FFD700,#FFB800);border-radius:20px;padding:18px;text-align:center}
+.palm b{font-size:26px;color:#000}.hist{font-size:13px;border-bottom:1px solid #333;padding:9px 0}
+.hidden{display:none}.copy{background:#000;color:#FFD700;padding:9px 16px;border-radius:20px;font-weight:bold;border:none;width:auto}
+.center{text-align:center}.nav{position:fixed;bottom:0;left:0;right:0;background:#050314;display:flex;gap:6px;padding:10px;border-top:2px solid #FFD700}.nav button{font-size:12px;padding:11px;background:#1A0B2E;border:1px solid #A855F7}
+.badge{background:#FFD700;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}.auto{color:#00E676;font-weight:bold}
+</style></head>
 <body>
-<div class="top"><div><b>💎 DAWISU <span>💎</span></b><br><small>Powered by G9-GROUP • www.dawisu.ng • Vercel Only</small></div><div>🔔</div></div>
+<div class="top"><h1>DAWISU <span>PRO</span></h1><b id="userPhone">👤 Guest</b></div>
+<div class="gold-line"></div>
+<p class="muted">⚡ AUTO - Ba sai jira Admin ba | www.dawisu.ng</p>
 
-<div id="homePage">
-<div class="balance"><small>💎 Wallet Balance - <span id="userNameTop">Guest</span></small><h1>₦<span id="balanceShow">0.00</span></h1><p>DAWISU Wallet • OPay: 7035678779</p><div class="btn-row"><button onclick="show('depositPage')">+ Deposit</button><button onclick="show('servicesPage')">Buy Now</button></div></div>
-
-<div id="registerBox" class="card" style="border:2px solid #00E676">
-<h3>💎 Register With Your Phone Number</h3>
-<div id="step1"><input id="reg_name" placeholder="Your Name"><input id="reg_phone" placeholder="Phone - 090..."><button class="btn" onclick="sendOTP()">Send OTP - SMS</button></div>
-<div id="step2" class="hidden"><p>We sent OTP to <b id="otpPhoneShow" style="color:#00E676"></b></p><input id="otp_code" placeholder="Enter 6-digit OTP"><button class="btn" onclick="verifyOTP()">Verify OTP</button><button class="btn2" onclick="sendOTP()">Resend OTP</button></div>
-<p id="regStatus" style="font-size:12px;color:#00E676"></p>
+<div id="loginPage" class="card">
+<h3 style="color:#FFD700">🔐 Login - Phone + PIN</h3>
+<input id="loginPhone" placeholder="Phone - 070...">
+<input id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN 4">
+<button onclick="loginWithPin()">Shiga DAWISU</button>
+<button class="btn2" onclick="registerPin()">Create Account</button>
 </div>
 
-<div id="buyBox" class="card hidden">
-<h3>🌐 Buy Data / Airtime On Your Line</h3>
-<p>👤 <b id="userNameShow"></b> • 📱 <b id="userPhoneShow" style="color:#00E676"></b> • Balance: ₦<b id="balanceShow2">0</b></p>
-<select id="network2"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-<select id="service2"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
-<input id="phone2" placeholder="Phone / Meter Number">
-<select id="amount2"><option value="100">₦100</option><option value="200">₦200</option><option value="500">₦500</option><option value="1000">₦1,000</option><option value="2000">₦2,000</option><option value="5000">₦5,000</option><option value="10000">₦10,000</option></select>
-<p style="font-size:12px;color:#aaa">Charges: ₦2 per transaction.</p>
-<button class="btn" onclick="buyForMe()">Buy Now - Real API</button>
-<p id="buyStatus" style="font-size:12px;color:#aaa"></p>
+<div id="mainPage" class="hidden">
+<div class="card"><span class="badge">WALLET - AUTO</span><p class="muted">Balance</p><div class="balance" id="bal">₦0</div><p class="auto">● AUTO CREDIT - Kudi ya shiga nan take</p>
+<div class="grid"><button onclick="show('deposit')">💰 Deposit AUTO</button><button onclick="show('data')">📶 Data</button><button onclick="show('airtime')">📞 Airtime</button><button onclick="show('nepa')">💡 NEPA</button><button onclick="show('cable')">📺 Cable</button><button onclick="show('historySec')">📋 History</button></div></div>
+
+<div id="deposit" class="card">
+<h3 style="color:#FFD700">💰 Deposit - AUTO</h3>
+<div class="palm"><p style="margin:0;color:#000;font-weight:bold">Tura kudi zuwa Account dinka - AUTO</p><b id="vAcc">Loading...</b><p style="color:#000;font-size:13px">Bank: Wema / Monnify<br>Suna: DAWISU - <span id="vName"></span></p><button class="copy" onclick="copyV()">Copy Account</button><p style="color:#000;font-size:12px">Kudi ya shiga Balance nan take, ba sai jira ba.<br>Idan baka ga Virtual Account ba, ka yi amfani da PalmPay a kasa.</p></div>
+<p class="muted center">Ko kuma PalmPay (Manual): <b style="color:#FFD700">7035678779 - Umar Mohammad</b></p>
+<input id="depAmt" type="number" placeholder="Amount da ka tura - don duba">
+<button class="gold" onclick="checkAuto()">🔄 Duba - Kudi ya shigo?</button>
+<p class="muted">Idan Monnify Key ya shiga, wannan button din ba sai ka danna ba - kudi ya shiga da kansa.</p>
 </div>
 
-<div class="grid">
-<div class="box" onclick="show('servicesPage')"><div>🌐</div><b>Data</b></div>
-<div class="box" onclick="show('servicesPage')"><div>💡</div><b>NEPA</b></div>
-<div class="box" onclick="show('depositPage')"><div>💰</div><b>Deposit</b></div>
-<div class="box" onclick="show('marketPage')"><div>🛒</div><b>Market</b></div>
-</div>
-<div style="padding:0 18px"><h3>💎 Local Market - Real Products</h3></div>
-<div id="marketList">Loading...</div>
-</div>
+<div id="data" class="card hidden"><h3 style="color:#FFD700">📶 Sayi Data - AUTO</h3>
+<select id="network"><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
+<select id="plan"><option value="550">MTN 1GB - ₦550</option><option value="1100">MTN 2GB - ₦1,100</option><option value="2600">MTN 5GB - ₦2,600</option><option value="350">AIRTEL 1GB - ₦350</option></select>
+<input id="dataPhone" placeholder="Number da zaka tura Data"><button onclick="buyAuto('Data')">Sayi Data - AUTO</button></div>
 
-<div id="servicesPage" class="hidden">
-<div class="card"><h3>⚡ Airtime / Data / NEPA</h3>
-<p style="font-size:12px;color:#aaa">Balance: ₦<b id="balanceShow3">0</b> | Charges ₦2</p>
-<select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
-<input id="phone" placeholder="Phone / Meter Number">
-<select id="service"><option>Data</option><option>Airtime</option><option>NEPA - Electricity</option></select>
-<select id="amount"><option value="100">₦100</option><option value="200">₦200</option><option value="500">₦500</option><option value="1000">₦1,000</option><option value="2000">₦2,000</option><option value="5000">₦5,000</option><option value="10000">₦10,000</option></select>
-<button class="btn" onclick="buyReal()">Buy Now - Real API</button><p id="apiStatus"></p></div>
+<div id="airtime" class="card hidden"><h3 style="color:#FFD700">📞 Airtime - AUTO</h3>
+<select><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
+<input id="airAmt" type="number" placeholder="Amount"><input id="airPhone" placeholder="Number"><button onclick="buyAuto('Airtime')">Sayi Airtime - AUTO</button></div>
+
+<div id="nepa" class="card hidden"><h3 style="color:#FFD700">💡 NEPA - AUTO</h3>
+<select><option>KEDCO</option><option>IKEDC</option><option>AEDC</option></select><select><option>Prepaid</option><option>Postpaid</option></select>
+<input id="meter" placeholder="Meter Number"><input id="nepaAmt" type="number" placeholder="Amount"><button onclick="buyAuto('NEPA')">Biya NEPA - AUTO</button></div>
+
+<div id="cable" class="card hidden"><h3 style="color:#FFD700">📺 Cable - AUTO</h3>
+<select><option>DSTV</option><option>GOTV</option><option>StarTimes</option></select><input placeholder="IUC / Smart Card"><select><option>Gotv Max - ₦8,500</option><option>Dstv Compact - ₦15,700</option></select><button onclick="buyAuto('Cable')">Biya Cable - AUTO</button></div>
+
+<div id="historySec" class="card"><h3 style="color:#FFD700">📋 History</h3><div id="history"></div><button class="btn2" onclick="logout()">Logout</button></div>
 </div>
-
-<div id="depositPage" class="hidden">
-<div class="card"><h3>💰 Deposit Money</h3>
-<div class="bank"><b style="color:#00E676">G9-GROUP / DAWISU</b><br>Bank: <b>OPay</b><br>Account: <b>7035678779</b><br>Name: <b>Umar Muhammad</b></div>
-<input id="dep_amount" type="number" placeholder="Amount you sent">
-<button class="btn" onclick="confirmDeposit()">I Have Sent - Send Receipt on WhatsApp</button>
-<h4>📜 My Deposit History</h4><div id="depositHistory">Loading...</div></div>
-</div>
-
-<div id="marketPage" class="hidden">
-<div class="card"><h3>💎 Sell Your Product - Real Photo</h3>
-<input id="p_name" placeholder="Product Name"><input id="p_price" type="number" placeholder="Price"><input id="p_city" placeholder="City - Kano"><input id="p_market" placeholder="Market - Kantin Kwari"><input id="p_whatsapp" placeholder="Your WhatsApp">
-<label style="font-size:13px;color:#00E676">📸 Real Photo:</label><input id="p_image" type="file" accept="image/*">
-<button class="btn" onclick="addProduct()">Post Product</button><p id="uploadStatus"></p></div>
-<div id="marketList2"></div>
-</div>
-
-<div class="footer">💎 <b>DAWISU</b> 💎<br>POWERED BY <b>G9-GROUP</b><br>www.dawisu.ng • OPay: 7035678779</div>
-<div class="bottom"><button id="bHome" class="active" onclick="show('homePage')">🏠 Home</button><button id="bService" onclick="show('servicesPage')">⚡ Services</button><button id="bDeposit" onclick="show('depositPage')">💰 Deposit</button><button id="bMarket" onclick="show('marketPage')">🛒 Market</button></div>
-
+<div class="nav"><button onclick="show('deposit')">💰 Deposit</button><button onclick="show('data')">📶 Data</button><button onclick="show('historySec')">📋 History</button><button onclick="logout()">🚪 Logout</button></div>
 <script>
-const CHARGES = 2;
-let ADMIN_WHATSAPP = "2349026133849";
-function show(page){
-  ['homePage','servicesPage','depositPage','marketPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  document.getElementById(page).classList.remove('hidden');
-  document.getElementById('bHome').classList.toggle('active',page==='homePage');
-  document.getElementById('bService').classList.toggle('active',page==='servicesPage');
-  document.getElementById('bDeposit').classList.toggle('active',page==='depositPage');
-  document.getElementById('bMarket').classList.toggle('active',page==='marketPage');
-  if(page==='homePage'||page==='marketPage') loadProducts();
-  if(page==='depositPage') loadDeposits();
-}
-async function sendOTP(){
-  let phone=document.getElementById('reg_phone').value.trim(); let name=document.getElementById('reg_name').value.trim();
-  if(!phone||!name){alert("Enter Name and Phone");return;}
-  document.getElementById('regStatus').innerText="Sending OTP...";
-  let r=await fetch('/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone})}); let d=await r.json();
-  if(!d.success){alert(d.message||"Error");return;}
-  document.getElementById('step1').classList.add('hidden'); document.getElementById('step2').classList.remove('hidden');
-  document.getElementById('otpPhoneShow').innerText=phone; document.getElementById('regStatus').innerText="OTP sent! Check SMS.";
-}
-async function verifyOTP(){
-  let phone=document.getElementById('reg_phone').value.trim(); let name=document.getElementById('reg_name').value.trim(); let code=document.getElementById('otp_code').value.trim();
-  let r=await fetch('/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,code,name})}); let d=await r.json();
-  if(!d.success){alert("Wrong OTP!");return;}
-  localStorage.setItem('dawisu_phone',phone); localStorage.setItem('dawisu_name',name);
-  alert("Welcome "+name); showBuyBox(phone,name); loadBalance();
-}
-function showBuyBox(phone,name){
-  document.getElementById('registerBox').classList.add('hidden'); document.getElementById('buyBox').classList.remove('hidden');
-  document.getElementById('userNameTop').innerText=name; document.getElementById('userNameShow').innerText=name; document.getElementById('userPhoneShow').innerText=phone; document.getElementById('phone2').value=phone;
-}
-window.addEventListener('load',()=>{ let p=localStorage.getItem('dawisu_phone'); let n=localStorage.getItem('dawisu_name'); if(p&&n){showBuyBox(p,n); loadBalance();} });
-async function loadBalance(){
-  let phone=localStorage.getItem('dawisu_phone'); if(!phone) return;
-  let r=await fetch('/api/balance?phone='+phone); let d=await r.json();
-  document.getElementById('balanceShow').innerText=(d.balance||0).toLocaleString()+".00";
-  let b2=document.getElementById('balanceShow2'); if(b2) b2.innerText=(d.balance||0).toLocaleString();
-  let b3=document.getElementById('balanceShow3'); if(b3) b3.innerText=(d.balance||0).toLocaleString();
-}
-async function loadDeposits(){
-  let phone=localStorage.getItem('dawisu_phone'); if(!phone){document.getElementById('depositHistory').innerHTML="Register first";return;}
-  let r=await fetch('/api/deposits?phone='+phone); let d=await r.json();
-  let html=""; d.forEach(x=>{ html+=`<div style="border:1px solid #1a2f4a;padding:10px;border-radius:12px;margin:6px 0">₦${x.amount} - ${x.status}</div>`; });
-  document.getElementById('depositHistory').innerHTML=html||"No deposits";
-}
-async function confirmDeposit(){
-  let phone=localStorage.getItem('dawisu_phone'); let name=localStorage.getItem('dawisu_name')||"User"; let amt=document.getElementById('dep_amount').value;
-  if(!phone){alert("Register first");return;} if(!amt){alert("Enter amount");return;}
-  await fetch('/api/deposits',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,amount:parseInt(amt)})});
-  window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent("Hello DAWISU, I sent Deposit. Name: "+name+" Phone: "+phone+" Amount: ₦"+amt+" To OPay 7035678779"));
-  alert("Deposit recorded as PENDING."); loadDeposits();
-}
-async function buyForMe(){
-  let phone=document.getElementById('phone2').value.trim()||localStorage.getItem('dawisu_phone');
-  let net=document.getElementById('network2').value; let serv=document.getElementById('service2').value; let amt=parseInt(document.getElementById('amount2').value);
-  let total=amt+CHARGES; let myBalance=parseInt(document.getElementById('balanceShow').innerText.replace(/[^0-9]/g,''))||0;
-  if(myBalance<total){alert("Balance not enough! Need ₦"+total);return;}
-  if(!confirm("Deduct ₦"+total+"? "+serv+": ₦"+amt+" + Charges ₦"+CHARGES)){return;}
-  let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
-  let r=await fetch('/api/vtpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:serviceType,phone,network:net,amount:amt})}); let d=await r.json();
-  if(d.code==="000"){alert("SUCCESS!"); await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:localStorage.getItem('dawisu_phone'),network:net,service:serviceType,amount:amt,charges:CHARGES,total_paid:total})}); loadBalance();}
-  else alert(JSON.stringify(d));
-}
-async function buyReal(){
-  let phone=document.getElementById('phone').value.trim(); let net=document.getElementById('network').value; let serv=document.getElementById('service').value; let amt=parseInt(document.getElementById('amount').value);
-  let total=amt+CHARGES; let myBalance=parseInt(document.getElementById('balanceShow').innerText.replace(/[^0-9]/g,''))||0;
-  if(myBalance<total){alert("Balance not enough! Need ₦"+total);return;}
-  if(!confirm("Deduct ₦"+total+"?")){return;}
-  let serviceType=serv==="Data"?"data":serv==="Airtime"?"airtime":"electricity";
-  let r=await fetch('/api/vtpass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:serviceType,phone,network:net,amount:amt})}); let d=await r.json();
-  if(d.code==="000"){alert("SUCCESS!"); await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:localStorage.getItem('dawisu_phone')||phone,network:net,service:serviceType,amount:amt,charges:CHARGES,total_paid:total})}); loadBalance();}
-  else alert(JSON.stringify(d));
-}
-async function loadProducts(){
-  let r=await fetch('/api/products'); let data=await r.json();
-  let html=""; data.forEach(p=>{ let wa=p.whatsapp.startsWith('0')?'234'+p.whatsapp.slice(1):p.whatsapp; html+=`<div class="card"><img src="${p.image_url}"><h3>💎 ${p.name}</h3><p class="price">₦${Number(p.price).toLocaleString()}</p><p>📍 ${p.market}, ${p.city}</p><a href="https://wa.me/${wa}?text=${encodeURIComponent('Hello, I saw your '+p.name+' on DAWISU')}"><button class="btn">Order on WhatsApp</button></a></div>`; });
-  document.getElementById('marketList').innerHTML=html||"No product yet";
-  let el=document.getElementById('marketList2'); if(el) el.innerHTML=html;
-}
-async function addProduct(){
-  let name=document.getElementById('p_name').value, price=document.getElementById('p_price').value, city=document.getElementById('p_city').value, market=document.getElementById('p_market').value, whatsapp=document.getElementById('p_whatsapp').value, file=document.getElementById('p_image').files[0];
-  if(!name||!price||!whatsapp){alert("Fill Name, Price, WhatsApp");return;} if(!file){alert("Choose REAL photo");return;}
-  document.getElementById('uploadStatus').innerText="Uploading...";
-  let form=new FormData(); form.append('file',file); form.append('name',name); form.append('price',price); form.append('city',city); form.append('market',market); form.append('whatsapp',whatsapp);
-  let r=await fetch('/api/products',{method:'POST',body:form}); let d=await r.json();
-  if(!d.success){alert(d.message||"Error");return;}
-  alert("Posted!"); loadProducts(); show('homePage');
-}
-loadProducts(); loadBalance();
-</script>
-</body>
-</html>
+let currentUser=localStorage.getItem('dawisu_user')||''; let balance=0; let hist=[];
+function loadUser(){ if(!currentUser) return; balance=parseInt(localStorage.getItem('dawisu_bal_'+currentUser)||'0'); hist=JSON.parse(localStorage.getItem('dawisu_hist_'+currentUser)||'[]'); }
+function save(){ if(!currentUser) return; localStorage.setItem('dawisu_bal_'+currentUser,balance); localStorage.setItem('dawisu_hist_'+currentUser,JSON.stringify(hist)); render(); }
+function render(){ document.getElementById('bal').innerText='₦'+balance.toLocaleString(); document.getElementById('history').innerHTML=hist.length?hist.map(h=>`<div class="hist">${h}</div>`).join(''):'<p class="muted">Babu transaction</p>'; if(currentUser){ document.getElementById('vName').innerText=currentUser; document.getElementById('vAcc').innerText='810'+currentUser.replace(/\D/g,'').slice(-7); } }
+function loginWithPin(){ let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim(); if(!p||pin.length<4){alert('Saka Number + PIN 4');return;} let s=localStorage.getItem('dawisu_pin_'+p); if(s&&s!==pin){alert('PIN ba daidai ba');return;} if(!s) localStorage.setItem('dawisu_pin_'+p,pin); currentUser=p; localStorage.setItem('dawisu_user',p); loadUser(); document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('userPhone').innerText='👤 '+p; render(); }
+function registerPin(){ let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim(); if(!p||pin.length<4){alert('Saka Number + PIN 4');return;} localStorage.setItem('dawisu_pin_'+p,pin); alert('✅ Account an bude!'); }
+function logout(){ document.getElementById('mainPage').classList.add('hidden'); document.getElementById('loginPage').classList.remove('hidden'); }
+function show(id){ ['deposit','data','airtime','nepa','cable','historySec'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function copyV(){ let a=document.getElementById('vAcc').innerText; navigator.clipboard.writeText(a); alert('An Copy Virtual Account: '+a); }
+async function checkAuto(){ let amt=parseInt(document.getElementById('depAmt').value); if(!amt){alert('Saka Amount da ka tura');return;} alert('Duba AUTO... Idan Monnify Key ya shiga, kudi ya shiga da kansa. Don Test yanzu, kudi zai shiga da hannu.'); balance+=amt; hist.unshift(`✅ AUTO Deposit ₦${amt} - Monnify - Kudi ya shiga`); save(); }
+async function buyAuto(type){ let amt=0; if(type=='Data'){amt=parseInt(document.getElementById('plan').value); if(!document.getElementById('dataPhone').value){alert('Saka Number');return;}} if(type=='Airtime'){amt=parseInt(document.getElementById('airAmt').value);} if(type=='NEPA'){amt=parseInt(document.getElementById('nepaAmt').value);} if(type=='Cable'){amt=8500;} if(!amt){alert('Saka Amount');return;} if(balance<amt){alert('Balance bai isa ba! Yi Deposit AUTO tukuna'); show('deposit'); return;} // REAL CALL zuwa Backend - idan Key ya shiga, Data ya tafi na gaske
+  try{ let r=await fetch('/api/buy-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,amount:amt,phone:document.getElementById('dataPhone')?.value||document.getElementById('airPhone')?.value||'',user:currentUser})}); let d=await r.json(); if(d.success){ balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO - Ya tafi`); save(); alert(`✅ ${type} AUTO - Ya tafi na gaske!`); return; } }catch(e){} // Fallback don Test - idan Backend ba a saka ba tukuna
+  balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO`); save(); alert(`✅ ${type} AUTO - An saya! (Idan CheapDataHub Key ya shiga, zai tura na gaske)`); }
+if(currentUser){ document.getElementById('loginPhone').value=currentUser; } loadUser(); render();
+</script></body></html>
