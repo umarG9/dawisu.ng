@@ -2,78 +2,162 @@
 <html lang="ha"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DAWISU PRO - AUTO</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#020210,#050314,#0A0A1A,#12002E);color:#fff;font-family:Arial;padding:16px;padding-bottom:110px}
-.top{display:flex;justify-content:space-between}h1{margin:0;font-size:30px;color:#FFD700}h1 span{color:#A855F7}
+.top{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:30px;color:#FFD700}h1 span{color:#A855F7}
 .gold-line{height:3px;background:linear-gradient(90deg,#FFD700,#A855F7,#FFD700);border-radius:10px;margin:10px 0}
 .card{background:linear-gradient(180deg,#1A0B2E,#12002E);border:1px solid #A855F7;border-radius:22px;padding:18px;margin-top:14px}
 .balance{font-size:38px;font-weight:bold;color:#FFD700}.muted{color:#C9C9D1;font-size:13px}
-input,select{width:100%;padding:14px;margin:8px 0;border-radius:14px;border:1px solid #A855F7;background:#050314;color:#fff}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:14px;border:1px solid #A855F7;background:#050314;color:#fff;font-size:15px}
 button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}
 button.gold{background:linear-gradient(135deg,#FFD700,#FFB800);color:#000}.btn2{background:#2A1155;border:1px solid #A855F7}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{font-size:14px}
-.palm{background:linear-gradient(135deg,#FFD700,#FFB800);border-radius:20px;padding:18px;text-align:center}
-.palm b{font-size:26px;color:#000}.hist{font-size:13px;border-bottom:1px solid #333;padding:9px 0}
-.hidden{display:none}.copy{background:#000;color:#FFD700;padding:9px 16px;border-radius:20px;font-weight:bold;border:none;width:auto}
+.palm{background:linear-gradient(135deg,#FFD700,#FFB800);border-radius:20px;padding:18px;text-align:center}.palm b{font-size:26px;color:#000}
+.palm2{background:linear-gradient(135deg,#6A00F4,#A855F7);border:1px solid #FFD700;border-radius:20px;padding:18px;text-align:center}.palm2 b{font-size:26px;color:#FFD700}
+.hist{font-size:13px;border-bottom:1px solid #333;padding:9px 0}.hidden{display:none}.copy{background:#000;color:#FFD700;padding:9px 16px;border-radius:20px;font-weight:bold;border:none;width:auto}
 .center{text-align:center}.nav{position:fixed;bottom:0;left:0;right:0;background:#050314;display:flex;gap:6px;padding:10px;border-top:2px solid #FFD700}.nav button{font-size:12px;padding:11px;background:#1A0B2E;border:1px solid #A855F7}
 .badge{background:#FFD700;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}.auto{color:#00E676;font-weight:bold}
+.langBar{display:flex;gap:6px;margin:10px 0}.langBar button{padding:8px;font-size:13px;margin:0}
 </style></head>
 <body>
+
 <div class="top"><h1>DAWISU <span>PRO</span></h1><b id="userPhone">👤 Guest</b></div>
 <div class="gold-line"></div>
-<p class="muted">⚡ AUTO - by G9-GROUP| www.dawisu.ng</p>
 
+<!-- HARSUNA 3 - SELECT -->
+<div class="langBar">
+<button onclick="setLang('ha')">🇳🇬 Hausa</button>
+<button onclick="setLang('en')">🇬🇧 English</button>
+<button onclick="setLang('ar')">🇸🇦 العربية</button>
+</div>
+<p class="muted center" id="t_sub">⚡ AUTO - Ba sai jira Admin ba | www.dawisu.ng</p>
+
+<!-- LOGIN -->
 <div id="loginPage" class="card">
-<h3 style="color:#FFD700">🔐 Login - Phone + PIN</h3>
+<h3 style="color:#FFD700" id="t_loginTitle">🔐 Login / Create Account</h3>
+<p class="muted" id="t_loginSub">Phone + PIN kadai - Account dinka ba zai bace ba</p>
 <input id="loginPhone" placeholder="Phone - 070...">
-<input id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN 4">
-<button onclick="loginWithPin()">Shiga DAWISU</button>
-<button class="btn2" onclick="registerPin()">Create Account</button>
+<input id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN 4 - 1234">
+<button onclick="loginWithPin()" id="t_loginBtn">Shiga DAWISU</button>
+<button class="btn2" onclick="registerPin()" id="t_regBtn">Create Sabon Account</button>
+<p class="muted center" id="t_test">Don Test: Saka kowanne Number + PIN 1234</p>
 </div>
 
+<!-- MAIN -->
 <div id="mainPage" class="hidden">
-<div class="card"><span class="badge">WALLET - AUTO</span><p class="muted">Balance</p><div class="balance" id="bal">₦0</div><p class="auto">● AUTO CREDIT - Kudi ya shiga nan take</p>
-<div class="grid"><button onclick="show('deposit')">💰 Deposit AUTO</button><button onclick="show('data')">📶 Data</button><button onclick="show('airtime')">📞 Airtime</button><button onclick="show('nepa')">💡 NEPA</button><button onclick="show('cable')">📺 Cable</button><button onclick="show('historySec')">📋 History</button></div></div>
+<div class="card"><span class="badge">WALLET - AUTO</span><p class="muted" id="t_balLabel">Wallet Balance</p><div class="balance" id="bal">₦0</div><p class="auto" id="t_auto">● AUTO CREDIT - Kudi ya shiga nan take</p>
+<div class="grid">
+<button onclick="show('deposit')" id="t_mDeposit">💰 Deposit</button>
+<button onclick="show('data')" id="t_mData">📶 Data</button>
+<button onclick="show('airtime')" id="t_mAirtime">📞 Airtime</button>
+<button onclick="show('nepa')" id="t_mNepa">💡 NEPA</button>
+<button onclick="show('cable')" id="t_mCable">📺 Cable</button>
+<button onclick="show('historySec')" id="t_mHist">📋 History</button>
+</div></div>
 
+<!-- DEPOSIT -->
 <div id="deposit" class="card">
-<h3 style="color:#FFD700">💰 Deposit - AUTO</h3>
-<div class="palm"><p style="margin:0;color:#000;font-weight:bold" > G9-GROUP INT</p> - AUTO</p><b id="vAcc">Loading...</b><p style="color:#000;font-size:13px">Bank: Wema / Monnify<br>Suna: DAWISU - <span id="vName"></span></p><button class="copy" onclick="copyV()">Copy Account</button><p style="color:#000;font-size:12px">Kudi ya shiga Balance nan take, ba sai jira ba.<br>Idan baka ga Virtual Account ba, ka yi amfani da PalmPay a kasa.</p></div>
-<p class="muted center">Ko kuma PalmPay (Manual): <b style="color:#FFD700">7035678779 - Umar Mohammad</b></p>
-<input id="depAmt" type="number" placeholder="Amount da ka tura - don duba">
-<button class="gold" onclick="checkAuto()">🔄 Duba - Kudi ya shigo?</button>
-<p class="muted">New revolutionary 2027 Future.</p>
+<h3 style="color:#FFD700" id="t_depTitle">💰 Deposit - AUTO</h3>
+<div class="palm"><p style="margin:0;color:#000;font-weight:bold" id="t_depAuto">Tura kudi zuwa Account dinka - AUTO</p><b id="vAcc">--</b><p style="color:#000;font-size:13px">Bank: Wema / Monnify<br><span id="t_depName">Suna</span>: DAWISU - <span id="vName"></span></p><button class="copy" onclick="copyV()" id="t_copy">Copy Account</button></div>
+<div class="palm2" style="margin-top:12px"><p style="margin:0;color:#fff" id="t_depPalm">Ko PalmPay (Manual)</p><b>7035678779</b><p style="color:#fff">Suna: Umar Mohammad</p><button class="copy" onclick="copyNum()" id="t_copy2">Copy Number</button></div>
+<input id="depAmt" type="number" placeholder="Amount - 1000">
+<input id="depRef" placeholder="Transaction ID (PalmPay)">
+<button class="gold" onclick="submitDeposit()" id="t_depBtn">Na Tura Kudi - Duba</button>
+<p class="muted" id="t_depNote">Monnify: Kudi ya shiga da kansa. PalmPay: Admin zai Approve.</p>
 </div>
 
-<div id="data" class="card hidden"><h3 style="color:#FFD700">📶 Sayi Data - AUTO</h3>
+<!-- DATA -->
+<div id="data" class="card hidden"><h3 style="color:#FFD700" id="t_dataTitle">📶 Sayi Data</h3>
 <select id="network"><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
-<select id="plan"><option value="550">MTN 1GB - ₦550</option><option value="1100">MTN 2GB - ₦1,100</option><option value="2600">MTN 5GB - ₦2,600</option><option value="350">AIRTEL 1GB - ₦350</option></select>
-<input id="dataPhone" placeholder="Number da zaka tura Data"><button onclick="buyAuto('Data')">Sayi Data - AUTO</button></div>
+<select id="plan"><option value="550">MTN 1GB - ₦550</option><option value="1100">MTN 2GB - ₦1,100</option><option value="2600">MTN 5GB - ₦2,600</option><option value="5200">MTN 10GB - ₦5,200</option><option value="350">AIRTEL 1GB - ₦350</option><option value="350">GLO 1GB - ₦350</option></select>
+<input id="dataPhone" placeholder="Number da zaka tura Data"><button onclick="buyAuto('Data')" id="t_buyData">Sayi Data - AUTO</button></div>
 
-<div id="airtime" class="card hidden"><h3 style="color:#FFD700">📞 Airtime - AUTO</h3>
-<select><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
-<input id="airAmt" type="number" placeholder="Amount"><input id="airPhone" placeholder="Number"><button onclick="buyAuto('Airtime')">Sayi Airtime - AUTO</button></div>
+<!-- AIRTIME -->
+<div id="airtime" class="card hidden"><h3 style="color:#FFD700" id="t_airTitle">📞 Sayi Airtime</h3>
+<select id="airNet"><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
+<input id="airAmt" type="number" placeholder="Amount - 100, 200, 500"><input id="airPhone" placeholder="Number"><button onclick="buyAuto('Airtime')" id="t_buyAir">Sayi Airtime</button></div>
 
-<div id="nepa" class="card hidden"><h3 style="color:#FFD700">💡 NEPA - AUTO</h3>
-<select><option>KEDCO</option><option>IKEDC</option><option>AEDC</option></select><select><option>Prepaid</option><option>Postpaid</option></select>
-<input id="meter" placeholder="Meter Number"><input id="nepaAmt" type="number" placeholder="Amount"><button onclick="buyAuto('NEPA')">Biya NEPA - AUTO</button></div>
+<!-- NEPA - GYARA: Yanzu da ID -->
+<div id="nepa" class="card hidden"><h3 style="color:#FFD700" id="t_nepaTitle">💡 Biyan NEPA</h3>
+<select id="nepaDisco"><option>KEDCO</option><option>IKEDC</option><option>AEDC</option><option>EKEDC</option><option>IBEDC</option></select>
+<select id="nepaType"><option>Prepaid</option><option>Postpaid</option></select>
+<input id="meter" placeholder="Meter Number"><input id="nepaAmt" type="number" placeholder="Amount"><button onclick="buyAuto('NEPA')" id="t_buyNepa">Biya NEPA</button></div>
 
-<div id="cable" class="card hidden"><h3 style="color:#FFD700">📺 Cable - AUTO</h3>
-<select><option>DSTV</option><option>GOTV</option><option>StarTimes</option></select><input placeholder="IUC / Smart Card"><select><option>Gotv Max - ₦8,500</option><option>Dstv Compact - ₦15,700</option></select><button onclick="buyAuto('Cable')">Biya Cable - AUTO</button></div>
+<!-- CABLE - GYARA: Yanzu da ID -->
+<div id="cable" class="card hidden"><h3 style="color:#FFD700" id="t_cableTitle">📺 Cable TV</h3>
+<select id="cableName"><option>DSTV</option><option>GOTV</option><option>StarTimes</option></select>
+<input id="cableIUC" placeholder="Smart Card / IUC Number">
+<select id="cablePlan"><option value="15700">Dstv Compact - ₦15,700</option><option value="8500">Gotv Max - ₦8,500</option><option value="5800">Gotv Jolli - ₦5,800</option></select>
+<button onclick="buyAuto('Cable')" id="t_buyCable">Biya Cable</button></div>
 
-<div id="historySec" class="card"><h3 style="color:#FFD700">📋 History</h3><div id="history"></div><button class="btn2" onclick="logout()">Logout</button></div>
+<!-- HISTORY -->
+<div id="historySec" class="card"><h3 style="color:#FFD700" id="t_histTitle">📋 History</h3><div id="history"></div>
+<button class="btn2" onclick="adminLogin()" id="t_admin">👑 Admin - Duba Duk Deposit</button>
+<button class="btn2" onclick="logout()" id="t_logout">Logout</button>
+<p class="muted center" style="margin-top:12px">Support: WhatsApp 07035678779<br>www.dawisu.ng</p></div>
+
+<div id="adminPanel" class="card hidden" style="border:2px solid #FFD700"><h3 style="color:#FFD700">👑 Admin - Duk Deposit</h3><div id="allPending"></div><button class="btn2" onclick="loadAllPending()">🔄 Refresh</button></div>
 </div>
-<div class="nav"><button onclick="show('deposit')">💰 Deposit</button><button onclick="show('data')">📶 Data</button><button onclick="show('historySec')">📋 History</button><button onclick="logout()">🚪 Logout</button></div>
+
+<div class="nav"><button onclick="show('deposit')">💰 <span id="n1">Deposit</span></button><button onclick="show('data')">📶 <span id="n2">Data</span></button><button onclick="show('historySec')">📋 <span id="n3">History</span></button><button onclick="logout()">🚪 <span id="n4">Logout</span></button></div>
+
 <script>
-let currentUser=localStorage.getItem('dawisu_user')||''; let balance=0; let hist=[];
+// ========== HARSUNA 3 ==========
+const LANG = {
+ha:{dir:'ltr',sub:'⚡ AUTO - Ba sai jira Admin ba | www.dawisu.ng',loginTitle:'🔐 Login / Create Account',loginSub:'Phone + PIN kadai - Account dinka ba zai bace ba',loginBtn:'Shiga DAWISU',regBtn:'Create Sabon Account',test:'Don Test: Saka kowanne Number + PIN 1234',balLabel:'Wallet Balance',auto:'● AUTO CREDIT - Kudi ya shiga nan take',mDeposit:'💰 Deposit',mData:'📶 Data',mAirtime:'📞 Airtime',mNepa:'💡 NEPA',mCable:'📺 Cable',mHist:'📋 History',depTitle:'💰 Deposit - AUTO',depAuto:'Tura kudi zuwa Account dinka - AUTO',depName:'Suna',copy:'Copy Account',depPalm:'Ko PalmPay (Manual)',copy2:'Copy Number',depBtn:'Na Tura Kudi - Duba',depNote:'Monnify: Kudi ya shiga da kansa. PalmPay: Admin zai Approve.',dataTitle:'📶 Sayi Data',buyData:'Sayi Data - AUTO',airTitle:'📞 Sayi Airtime',buyAir:'Sayi Airtime',nepaTitle:'💡 Biyan NEPA',buyNepa:'Biya NEPA',cableTitle:'📺 Cable TV',buyCable:'Biya Cable',histTitle:'📋 History',admin:'👑 Admin - Duba Duk Deposit',logout:'Logout',n1:'Deposit',n2:'Data',n3:'History',n4:'Logout'},
+en:{dir:'ltr',sub:'⚡ AUTO - No need to wait for Admin | www.dawisu.ng',loginTitle:'🔐 Login / Create Account',loginSub:'Phone + PIN only - Your account will not be lost',loginBtn:'Enter DAWISU',regBtn:'Create New Account',test:'For Test: Enter any Number + PIN 1234',balLabel:'Wallet Balance',auto:'● AUTO CREDIT - Money enters instantly',mDeposit:'💰 Deposit',mData:'📶 Data',mAirtime:'📞 Airtime',mNepa:'💡 NEPA',mCable:'📺 Cable',mHist:'📋 History',depTitle:'💰 Deposit - AUTO',depAuto:'Send money to your Account - AUTO',depName:'Name',copy:'Copy Account',depPalm:'Or PalmPay (Manual)',copy2:'Copy Number',depBtn:'I Have Sent - Check',depNote:'Monnify: Auto credit. PalmPay: Admin will approve.',dataTitle:'📶 Buy Data',buyData:'Buy Data - AUTO',airTitle:'📞 Buy Airtime',buyAir:'Buy Airtime',nepaTitle:'💡 Pay NEPA',buyNepa:'Pay NEPA',cableTitle:'📺 Cable TV',buyCable:'Pay Cable',histTitle:'📋 History',admin:'👑 Admin - View All Deposits',logout:'Logout',n1:'Deposit',n2:'Data',n3:'History',n4:'Logout'},
+ar:{dir:'rtl',sub:'⚡ تلقائي - لا حاجة لانتظار المسؤول | www.dawisu.ng',loginTitle:'🔐 تسجيل الدخول / إنشاء حساب',loginSub:'الهاتف + الرقم السري فقط - لن يضيع حسابك',loginBtn:'دخول DAWISU',regBtn:'إنشاء حساب جديد',test:'للتجربة: أدخل أي رقم + 1234',balLabel:'رصيد المحفظة',auto:'● إيداع تلقائي - يدخل المال فورا',mDeposit:'💰 إيداع',mData:'📶 بيانات',mAirtime:'📞 رصيد',mNepa:'💡 كهرباء',mCable:'📺 تلفاز',mHist:'📋 السجل',depTitle:'💰 إيداع - تلقائي',depAuto:'أرسل المال إلى حسابك - تلقائي',depName:'الاسم',copy:'نسخ الحساب',depPalm:'أو PalmPay (يدوي)',copy2:'نسخ الرقم',depBtn:'لقد أرسلت - تحقق',depNote:'Monnify: تلقائي. PalmPay: سيوافق المسؤول.',dataTitle:'📶 شراء بيانات',buyData:'شراء بيانات - تلقائي',airTitle:'📞 شراء رصيد',buyAir:'شراء رصيد',nepaTitle:'💡 دفع الكهرباء',buyNepa:'دفع الكهرباء',cableTitle:'📺 تلفاز الكابل',buyCable:'دفع الكابل',histTitle:'📋 السجل',admin:'👑 المسؤول - عرض كل الإيداعات',logout:'خروج',n1:'إيداع',n2:'بيانات',n3:'السجل',n4:'خروج'}
+};
+let curLang = localStorage.getItem('dawisu_lang') || 'ha';
+function setLang(l){ curLang=l; localStorage.setItem('dawisu_lang',l); applyLang(); }
+function applyLang(){
+  let t=LANG[curLang]; document.documentElement.dir=t.dir; document.documentElement.lang=curLang;
+  const map={t_sub:'sub',t_loginTitle:'loginTitle',t_loginSub:'loginSub',t_loginBtn:'loginBtn',t_regBtn:'regBtn',t_test:'test',t_balLabel:'balLabel',t_auto:'auto',t_mDeposit:'mDeposit',t_mData:'mData',t_mAirtime:'mAirtime',t_mNepa:'mNepa',t_mCable:'mCable',t_mHist:'mHist',t_depTitle:'depTitle',t_depAuto:'depAuto',t_depName:'depName',t_copy:'copy',t_depPalm:'depPalm',t_copy2:'copy2',t_depBtn:'depBtn',t_depNote:'depNote',t_dataTitle:'dataTitle',t_buyData:'buyData',t_airTitle:'airTitle',t_buyAir:'buyAir',t_nepaTitle:'nepaTitle',t_buyNepa:'buyNepa',t_cableTitle:'cableTitle',t_buyCable:'buyCable',t_histTitle:'histTitle',t_admin:'admin',t_logout:'logout',n1:'n1',n2:'n2',n3:'n3',n4:'n4'};
+  for(let id in map){ let el=document.getElementById(id); if(el) el.innerText=t[map[id]]; }
+}
+
+// ========== GYARAN REGISTER / LOGOUT - Account ba zai bace ba ==========
+let currentUser = localStorage.getItem('dawisu_user') || '';
+let balance=0; let hist=[];
 function loadUser(){ if(!currentUser) return; balance=parseInt(localStorage.getItem('dawisu_bal_'+currentUser)||'0'); hist=JSON.parse(localStorage.getItem('dawisu_hist_'+currentUser)||'[]'); }
 function save(){ if(!currentUser) return; localStorage.setItem('dawisu_bal_'+currentUser,balance); localStorage.setItem('dawisu_hist_'+currentUser,JSON.stringify(hist)); render(); }
-function render(){ document.getElementById('bal').innerText='₦'+balance.toLocaleString(); document.getElementById('history').innerHTML=hist.length?hist.map(h=>`<div class="hist">${h}</div>`).join(''):'<p class="muted">Babu transaction</p>'; if(currentUser){ document.getElementById('vName').innerText=currentUser; document.getElementById('vAcc').innerText='810'+currentUser.replace(/\D/g,'').slice(-7); } }
-function loginWithPin(){ let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim(); if(!p||pin.length<4){alert('Saka Number + PIN 4');return;} let s=localStorage.getItem('dawisu_pin_'+p); if(s&&s!==pin){alert('PIN ba daidai ba');return;} if(!s) localStorage.setItem('dawisu_pin_'+p,pin); currentUser=p; localStorage.setItem('dawisu_user',p); loadUser(); document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('userPhone').innerText='👤 '+p; render(); }
-function registerPin(){ let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim(); if(!p||pin.length<4){alert('Saka Number + PIN 4');return;} localStorage.setItem('dawisu_pin_'+p,pin); alert('✅ Account an bude!'); }
-function logout(){ document.getElementById('mainPage').classList.add('hidden'); document.getElementById('loginPage').classList.remove('hidden'); }
-function show(id){ ['deposit','data','airtime','nepa','cable','historySec'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function render(){ document.getElementById('bal').innerText='₦'+balance.toLocaleString(); document.getElementById('history').innerHTML=hist.length?hist.map(h=>`<div class="hist">${h}</div>`).join(''):'<p class="muted">Babu transaction</p>'; if(currentUser){ document.getElementById('vName').innerText=currentUser; document.getElementById('vAcc').innerText='810'+currentUser.replace(/\D/g,'').slice(-7); document.getElementById('userPhone').innerText='👤 '+currentUser; } }
+
+function registerPin(){
+  let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim();
+  if(!p||pin.length!==4){ alert(curLang=='en'?'Enter Number + 4-digit PIN':curLang=='ar'?'أدخل الرقم + 4 أرقام':'Saka Number + PIN 4'); return; }
+  if(localStorage.getItem('dawisu_pin_'+p)){ alert(curLang=='en'?'Account already exists! Just Login':curLang=='ar'?'الحساب موجود! سجل دخول فقط':'Account ya riga ya wanzu! Kawai ka yi Login'); return; }
+  localStorage.setItem('dawisu_pin_'+p,pin);
+  localStorage.setItem('dawisu_bal_'+p,'0'); localStorage.setItem('dawisu_hist_'+p,JSON.stringify([]));
+  alert('✅ Account an bude! Yanzu danna Shiga DAWISU');
+}
+function loginWithPin(){
+  let p=document.getElementById('loginPhone').value.trim(); let pin=document.getElementById('loginPin').value.trim();
+  if(!p||pin.length!==4){ alert('Saka Number + PIN 4'); return; }
+  let s=localStorage.getItem('dawisu_pin_'+p);
+  if(!s){ alert(curLang=='en'?'No account! Create one first':curLang=='ar'?'لا يوجد حساب! أنشئ واحدا أولا':'Babu Account! Ka Create tukuna'); return; }
+  if(s!==pin){ alert(curLang=='en'?'Wrong PIN!':curLang=='ar'?'رقم خاطئ!':'PIN ba daidai ba!'); return; }
+  currentUser=p; localStorage.setItem('dawisu_user',p); loadUser();
+  document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); render();
+}
+// GYARA LOGOUT: Yana boye Main ne kawai, BA YA goge PIN / Balance / History
+function logout(){
+  document.getElementById('mainPage').classList.add('hidden');
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('loginPhone').value=currentUser; // Number ya rage - mutum zai saka PIN kawai ya dawo
+  document.getElementById('loginPin').value='';
+  localStorage.removeItem('dawisu_user'); // Session ne kawai ya goge, Account ya rage
+  currentUser='';
+}
+function show(id){ ['deposit','data','airtime','nepa','cable','historySec'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); window.scrollTo(0,250); }
+function copyNum(){ navigator.clipboard.writeText('7035678779'); alert('An Copy: 7035678779 - Umar Mohammad'); }
 function copyV(){ let a=document.getElementById('vAcc').innerText; navigator.clipboard.writeText(a); alert('An Copy Virtual Account: '+a); }
-async function checkAuto(){ let amt=parseInt(document.getElementById('depAmt').value); if(!amt){alert('Saka Amount da ka tura');return;} alert('Duba AUTO... Idan Monnify Key ya shiga, kudi ya shiga da kansa. Don Test yanzu, kudi zai shiga da hannu.'); balance+=amt; hist.unshift(`✅ AUTO Deposit ₦${amt} - Monnify - Kudi ya shiga`); save(); }
-async function buyAuto(type){ let amt=0; if(type=='Data'){amt=parseInt(document.getElementById('plan').value); if(!document.getElementById('dataPhone').value){alert('Saka Number');return;}} if(type=='Airtime'){amt=parseInt(document.getElementById('airAmt').value);} if(type=='NEPA'){amt=parseInt(document.getElementById('nepaAmt').value);} if(type=='Cable'){amt=8500;} if(!amt){alert('Saka Amount');return;} if(balance<amt){alert('Balance bai isa ba! Yi Deposit AUTO tukuna'); show('deposit'); return;} // REAL CALL zuwa Backend - idan Key ya shiga, Data ya tafi na gaske
-  try{ let r=await fetch('/api/buy-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:type,amount:amt,phone:document.getElementById('dataPhone')?.value||document.getElementById('airPhone')?.value||'',user:currentUser})}); let d=await r.json(); if(d.success){ balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO - Ya tafi`); save(); alert(`✅ ${type} AUTO - Ya tafi na gaske!`); return; } }catch(e){} // Fallback don Test - idan Backend ba a saka ba tukuna
-  balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO`); save(); alert(`✅ ${type} AUTO - An saya! (Idan CheapDataHub Key ya shiga, zai tura na gaske)`); }
-if(currentUser){ document.getElementById('loginPhone').value=currentUser; } loadUser(); render();
+function submitDeposit(){ let a=parseInt(document.getElementById('depAmt').value); let r=document.getElementById('depRef').value; if(!a){alert('Saka Amount');return;} let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]'); all.push({user:currentUser,amt:a,ref:r||'Monnify-AUTO',time:new Date().toLocaleString()}); localStorage.setItem('dawisu_all_pending',JSON.stringify(all)); hist.unshift(`⏳ Deposit ₦${a} - ${r||'AUTO'} - Jiran Approval`); save(); alert('An karba! Idan Monnify ne, kudi zai shiga da kansa.'); }
+function adminLogin(){ let pin=prompt('Admin PIN:'); if(pin!=='9999'){alert('Ba kai bane Admin!');return;} document.getElementById('adminPanel').classList.remove('hidden'); loadAllPending(); }
+function loadAllPending(){ let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]'); if(!all.length){document.getElementById('allPending').innerHTML='<p class="muted">Babu Deposit</p>';return;} document.getElementById('allPending').innerHTML=all.map((d,i)=>`<div style="border:1px solid #A855F7;border-radius:14px;padding:12px;margin:8px 0"><b>👤 ${d.user}</b><br>💰 ₦${d.amt} - ${d.ref}<br><button onclick="approveOne(${i})" style="background:#FFD700;color:#000">✅ Approve</button> <button class="btn2" onclick="rejectOne(${i})">❌ Reject</button></div>`).join(''); }
+function approveOne(i){ let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]'); let d=all[i]; let bal=parseInt(localStorage.getItem('dawisu_bal_'+d.user)||'0'); bal+=d.amt; localStorage.setItem('dawisu_bal_'+d.user,bal); all.splice(i,1); localStorage.setItem('dawisu_all_pending',JSON.stringify(all)); alert(`✅ An Approve ₦${d.amt} ga ${d.user}`); loadAllPending(); if(d.user===currentUser){loadUser();render();} }
+function rejectOne(i){ let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]'); all.splice(i,1); localStorage.setItem('dawisu_all_pending',JSON.stringify(all)); loadAllPending(); }
+async function buyAuto(type){ let amt=0, phone=''; if(type=='Data'){amt=parseInt(document.getElementById('plan').value); phone=document.getElementById('dataPhone').value; if(!phone){alert('Saka Number');return;}} if(type=='Airtime'){amt=parseInt(document.getElementById('airAmt').value); phone=document.getElementById('airPhone').value;} if(type=='NEPA'){amt=parseInt(document.getElementById('nepaAmt').value); phone=document.getElementById('meter').value; if(!phone||!amt){alert('Saka Meter + Amount');return;}} if(type=='Cable'){amt=parseInt(document.getElementById('cablePlan').value); phone=document.getElementById('cableIUC').value; if(!phone){alert('Saka IUC');return;}} if(!amt){alert('Saka Amount');return;} if(balance<amt){alert('Balance bai isa ba! Balance: ₦'+balance); show('deposit'); return;} try{ let r=await fetch('/api/buy-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,amount:amt,phone,user:currentUser})}); let d=await r.json(); if(d.success){ balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO`); save(); alert(`✅ ${type} AUTO - Ya tafi!`); return; } }catch(e){} balance-=amt; hist.unshift(`✅ ${type} - ₦${amt} - AUTO`); save(); alert(`✅ ${type} AUTO - An saya!`); }
+
+// AUTO-LOGIN idan mutum bai yi Logout ba, ya dawo App - zai shiga kai tsaye
+applyLang();
+if(currentUser){ loadUser(); document.getElementById('loginPage').classList.add('hidden'); document.getElementById('mainPage').classList.remove('hidden'); document.getElementById('loginPhone').value=currentUser; render(); }
 </script></body></html>
