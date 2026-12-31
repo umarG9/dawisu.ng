@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ha"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DAWISU PRO - AUTO + MARKET + ADS + BILLBOARD</title>
+<html lang="ha"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DAWISU PRO - BILLBOARD + ROME + TICKET + BAR</title>
 <meta name="theme-color" content="#050314">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -15,29 +15,33 @@ button.gold{background:linear-gradient(135deg,#FFD700,#FFB800);color:#000}.btn2{
 .palm{background:linear-gradient(135deg,#FFD700,#FFB800);border-radius:20px;padding:18px;text-align:center}.palm b{font-size:26px;color:#000}
 .palm2{background:linear-gradient(135deg,#6A00F4,#A855F7);border:1px solid #FFD700;border-radius:20px;padding:18px;text-align:center}.palm2 b{font-size:26px;color:#FFD700}
 .hist{font-size:13px;border-bottom:1px solid #333;padding:9px 0}.hidden{display:none}.copy{background:#000;color:#FFD700;padding:9px 16px;border-radius:20px;font-weight:bold;border:none;width:auto}
-.center{text-align:center}.nav{position:fixed;bottom:0;left:0;right:0;background:#050314;display:flex;gap:6px;padding:10px;border-top:2px solid #FFD700}.nav button{font-size:11px;padding:11px;background:#1A0B2E;border:1px solid #A855F7}
+.center{text-align:center}.nav{position:fixed;bottom:0;left:0;right:0;background:#050314;display:flex;gap:5px;padding:10px;border-top:2px solid #FFD700}.nav button{font-size:10px;padding:10px;background:#1A0B2E;border:1px solid #A855F7}
 .badge{background:#FFD700;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}.auto{color:#00E676;font-weight:bold}
 .langBar{display:flex;gap:6px;margin:10px 0}.langBar button{padding:8px;font-size:13px;margin:0}
 .uploadBox{display:block;background:#2A1155;border:1px dashed #FFD700;border-radius:14px;padding:14px;text-align:center;cursor:pointer;margin:8px 0}
 .billboard{background:linear-gradient(135deg,#FFD700,#FF6B00);color:#000;border-radius:20px;padding:16px;margin-top:14px;text-align:center;border:3px solid #fff}
 .billboard img{width:100%;height:180px;object-fit:cover;border-radius:14px}
 .pinTag{background:#FF0000;color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.romeBox{background:#050314;border:1px solid #A855F7;border-radius:16px;height:320px;overflow-y:auto;padding:12px;margin:10px 0}
+.romeMsg{background:#1A0B2E;border-radius:12px;padding:10px;margin:8px 0;border-left:3px solid #FFD700}
 .adPrice{border:1px solid #FFD700;border-radius:14px;padding:12px;margin:8px 0;background:#12002E}
+.ticketCard{border:2px solid #00E676;border-radius:16px;padding:14px;margin:10px 0;background:#0A2A1A}
+.barCard{border:1px solid #FF6B00;border-radius:16px;padding:14px;margin:10px 0;background:#1A0B2E}
 </style></head>
 <body>
 
 <div class="top"><h1>DAWISU <span>PRO</span></h1><b id="userPhone">👤 Guest</b></div>
 <div class="gold-line"></div>
 <div class="langBar"><button onclick="setLang('ha')">🇳🇬 Hausa</button><button onclick="setLang('en')">🇬🇧 English</button><button onclick="setLang('ar')">🇸🇦 العربية</button></div>
-<p class="muted center">⚡ AUTO + Market + Billboard Ads | www.dawisu.ng</p>
+<p class="muted center">⚡ Billboard + Rome + Ticket + Bar | www.dawisu.ng</p>
 
-<!-- BILLBOARD - KAYAN DA AKA BIYA TALLA - KOWA ZAI GANI A SAMA -->
+<!-- BILLBOARD - A SAMAN APP - KOWA ZAI GANI -->
 <div id="billboardArea"></div>
 
 <!-- LOGIN -->
 <div id="loginPage" class="card">
 <h3 style="color:#FFD700">🔐 Login / Create Account</h3>
-<p class="muted">Phone + PIN kadai - Account dinka ba zai bace ba</p>
+<p class="muted">Phone + PIN kadai</p>
 <input id="loginPhone" placeholder="Phone - 070...">
 <input id="loginPin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN 4 - 1234">
 <button onclick="loginWithPin()">Shiga DAWISU</button>
@@ -51,168 +55,193 @@ button.gold{background:linear-gradient(135deg,#FFD700,#FFB800);color:#000}.btn2{
 <button onclick="show('deposit')">💰 Deposit</button><button onclick="show('data')">📶 Data</button>
 <button onclick="show('airtime')">📞 Airtime</button><button onclick="show('nepa')">💡 NEPA</button>
 <button onclick="show('cable')">📺 Cable</button><button onclick="show('market')">🛒 Market</button>
-<button onclick="show('restaurants')">🍔 Restaurants</button><button onclick="show('ads')">📢 Talla / Ads</button>
-<button onclick="show('historySec')">📋 History</button><button onclick="logout()">🚪 Logout</button>
+<button onclick="show('rome')">💬 Rome</button><button onclick="show('ticket')">🚌 Ticket</button>
+<button onclick="show('bar')">🍺 Bar / Company</button><button onclick="show('restaurants')">🍔 Restaurants</button>
+<button onclick="show('ads')">📢 Talla</button><button onclick="show('historySec')">📋 History</button>
 </div></div>
 
 <!-- DEPOSIT -->
 <div id="deposit" class="card">
 <h3 style="color:#FFD700">💰 Deposit - AUTO</h3>
-<div class="palm"><p style="margin:0;color:#000;font-weight:bold">Tura kudi zuwa Account dinka - AUTO</p><b id="vAcc">--</b><p style="color:#000">Bank: Wema / Monnify<br>Suna: DAWISU - <span id="vName"></span></p><button class="copy" onclick="copyV()">Copy Account</button></div>
-<div class="palm2" style="margin-top:12px"><p style="margin:0;color:#fff">Ko PalmPay (Manual)</p><b>7035678779</b><p style="color:#fff">Suna: Umar Mohammad</p><button class="copy" onclick="copyNum()">Copy Number</button></div>
-<input id="depAmt" type="number" placeholder="Amount - 1000"><input id="depRef" placeholder="Transaction ID (PalmPay)"><button class="gold" onclick="submitDeposit()">Na Tura Kudi - Duba</button>
+<div class="palm"><p style="margin:0;color:#000;font-weight:bold">Tura kudi zuwa Account dinka</p><b id="vAcc">--</b><p style="color:#000">Bank: Wema / Monnify<br>Suna: DAWISU - <span id="vName"></span></p><button class="copy" onclick="copyV()">Copy Account</button></div>
+<div class="palm2" style="margin-top:12px"><p style="margin:0;color:#fff">Ko PalmPay</p><b>7035678779</b><p style="color:#fff">Suna: Umar Mohammad</p><button class="copy" onclick="copyNum()">Copy Number</button></div>
+<input id="depAmt" type="number" placeholder="Amount"><input id="depRef" placeholder="Transaction ID"><button class="gold" onclick="submitDeposit()">Na Tura Kudi - Duba</button>
 </div>
 
-<!-- DATA -->
-<div id="data" class="card hidden"><h3 style="color:#FFD700">📶 Sayi Data</h3>
-<select id="network"><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
-<select id="plan"><option value="550">MTN 1GB - ₦550</option><option value="1100">MTN 2GB - ₦1,100</option><option value="2600">MTN 5GB - ₦2,600</option><option value="5200">MTN 10GB - ₦5,200</option><option value="350">AIRTEL 1GB - ₦350</option><option value="350">GLO 1GB - ₦350</option></select>
-<input id="dataPhone" placeholder="Number"><button onclick="buyAuto('Data')">Sayi Data - AUTO</button></div>
+<!-- DATA / AIRTIME / NEPA / CABLE -->
+<div id="data" class="card hidden"><h3 style="color:#FFD700">📶 Sayi Data</h3><select id="network"><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select><select id="plan"><option value="550">MTN 1GB - ₦550</option><option value="1100">MTN 2GB - ₦1,100</option><option value="2600">MTN 5GB - ₦2,600</option><option value="350">AIRTEL 1GB - ₦350</option></select><input id="dataPhone" placeholder="Number"><button onclick="buyAuto('Data')">Sayi Data - AUTO</button></div>
+<div id="airtime" class="card hidden"><h3 style="color:#FFD700">📞 Airtime</h3><input id="airAmt" type="number" placeholder="Amount"><input id="airPhone" placeholder="Number"><button onclick="buyAuto('Airtime')">Sayi Airtime</button></div>
+<div id="nepa" class="card hidden"><h3 style="color:#FFD700">💡 NEPA</h3><select><option>KEDCO</option><option>IKEDC</option><option>AEDC</option></select><input id="meter" placeholder="Meter Number"><input id="nepaAmt" type="number" placeholder="Amount"><button onclick="buyAuto('NEPA')">Biya NEPA</button></div>
+<div id="cable" class="card hidden"><h3 style="color:#FFD700">📺 Cable</h3><select><option>DSTV</option><option>GOTV</option><option>StarTimes</option></select><input id="cableIUC" placeholder="IUC"><select id="cablePlan"><option value="15700">Dstv Compact - ₦15,700</option><option value="8500">Gotv Max - ₦8,500</option></select><button onclick="buyAuto('Cable')">Biya Cable</button></div>
 
-<!-- AIRTIME -->
-<div id="airtime" class="card hidden"><h3 style="color:#FFD700">📞 Airtime</h3>
-<select><option>MTN</option><option>AIRTEL</option><option>GLO</option><option>9MOBILE</option></select>
-<input id="airAmt" type="number" placeholder="Amount"><input id="airPhone" placeholder="Number"><button onclick="buyAuto('Airtime')">Sayi Airtime</button></div>
-
-<!-- NEPA -->
-<div id="nepa" class="card hidden"><h3 style="color:#FFD700">💡 NEPA</h3>
-<select><option>KEDCO</option><option>IKEDC</option><option>AEDC</option><option>EKEDC</option></select><select><option>Prepaid</option><option>Postpaid</option></select>
-<input id="meter" placeholder="Meter Number"><input id="nepaAmt" type="number" placeholder="Amount"><button onclick="buyAuto('NEPA')">Biya NEPA</button></div>
-
-<!-- CABLE -->
-<div id="cable" class="card hidden"><h3 style="color:#FFD700">📺 Cable</h3>
-<select><option>DSTV</option><option>GOTV</option><option>StarTimes</option></select><input id="cableIUC" placeholder="IUC / Smart Card">
-<select id="cablePlan"><option value="15700">Dstv Compact - ₦15,700</option><option value="8500">Gotv Max - ₦8,500</option><option value="5800">Gotv Jolli - ₦5,800</option></select><button onclick="buyAuto('Cable')">Biya Cable</button></div>
+<!-- ROME - KAMAR 2GO -->
+<div id="rome" class="card hidden">
+<h3 style="color:#FFD700">💬 ROME - DAWISU - Kamar 2go</h3>
+<p class="muted">Kowa a DAWISU yana nan - Yi hira, ka tallata kayanka, ka tambayi abin da kake so</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="joinRome('Kano General')">🏙️ Kano General</button>
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="joinRome('Market')">🛒 Market Rome</button>
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="joinRome('Food')">🍔 Food Rome</button>
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="joinRome('Ticket')">🚌 Ticket Rome</button>
+<button class="btn2" style="width:auto;padding:8px 14px" onclick="joinRome('Bar')">🍺 Bar Rome</button>
+</div>
+<p><b>Rome:</b> <span id="curRome" style="color:#FFD700">Kano General</span> - <span id="romeCount">0</span> mutane a ciki</p>
+<div class="romeBox" id="romeBox"></div>
+<input id="romeInput" placeholder="Rubuta sako - Misali: Ina da Chin Chin mai dadi a Sabon Gari...">
+<button class="gold" onclick="sendRome()">📩 Aika Sako a Rome</button>
+<p class="muted center">Kada ka saka PIN / Password a Rome - Don tsaro</p>
+</div>
 
 <!-- MARKET -->
 <div id="market" class="card hidden">
 <h3 style="color:#FFD700">🛒 Local Market - Kano</h3>
-<p class="muted">Saka kaya + hoto - Kowa zai gan shi - General</p>
 <input id="marketSearch" placeholder="Nemo kaya..." oninput="renderMarket()">
 <div style="border:1px dashed #FFD700;border-radius:14px;padding:12px;margin:10px 0">
 <b style="color:#FFD700">➕ Saka Kayanka - Kyauta</b>
 <input id="pName" placeholder="Sunan Kaya"><input id="pPrice" type="number" placeholder="Price">
-<input id="pWhats" placeholder="WhatsApp Number - 070..."><input id="pLoc" placeholder="Wuri - Sabon Gari, Kano">
-<select id="pCat"><option>Abinci / Foods</option><option>Snacks</option><option>Tufafi / Atamfa</option><option>Wayoyi / Electronics</option><option>Takalmi</option><option>Kayan Gida</option><option>Sauran Kaya</option></select>
+<input id="pWhats" placeholder="WhatsApp - 070..."><input id="pLoc" placeholder="Wuri - Sabon Gari">
+<select id="pCat"><option>Abinci / Foods</option><option>Snacks</option><option>Tufafi</option><option>Wayoyi</option><option>Takalmi</option><option>Sauran Kaya</option></select>
 <input id="pDesc" placeholder="Bayani kadan">
-<label class="uploadBox">📸 Daura Hoton Kaya - Danna Nan<input id="pImage" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewImage(event)"></label>
+<label class="uploadBox">📸 Daura Hoton Kaya<input id="pImage" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewImage(event)"></label>
 <img id="pPreview" style="width:100%;border-radius:14px;display:none;max-height:220px;object-fit:cover">
 <button class="gold" onclick="postProduct()">Saka Kaya a Market</button>
-</div>
-<div id="marketList"></div>
+</div><div id="marketList"></div>
 </div>
 
-<!-- RESTAURANTS - KANO + SAURAN GARURUWA -->
+<!-- TICKET - JIRGI / MOTA -->
+<div id="ticket" class="card hidden">
+<h3 style="color:#FFD700">🚌 Ticket - Mota / Jirgi - Kano & Sauran Garuruwa</h3>
+<p class="muted">Manyan Companies na Mota sun shigo DAWISU - Siya Ticket Direct ta WhatsApp dinsu</p>
+<input id="ticketSearch" placeholder="Nemo - Kano -> Lagos, Kano -> Abuja..." oninput="renderTickets()">
+<div style="border:1px dashed #00E676;border-radius:14px;padding:12px;margin:10px 0">
+<b style="color:#00E676">➕ Company - Saka Ticket dinka - Kyauta</b>
+<input id="tCompany" placeholder="Sunan Company - Misali: GUO Motors, Young Shall Grow">
+<input id="tFrom" placeholder="Daga - Misali: Kano">
+<input id="tTo" placeholder="Zuwa - Misali: Lagos">
+<input id="tPrice" type="number" placeholder="Price na Ticket - Misali: 15000">
+<input id="tTime" placeholder="Lokacin Tashi - Misali: 7am, 9am">
+<input id="tWhats" placeholder="WhatsApp na Company - 070...">
+<input id="tPark" placeholder="Park - Misali: Yankaba Park, Kano">
+<button class="gold" onclick="postTicket()">Saka Ticket - Company</button>
+</div>
+<div id="ticketList"></div>
+</div>
+
+<!-- BAR / COMPANY -->
+<div id="bar" class="card hidden">
+<h3 style="color:#FFD700">🍺 Bar / Club / Company - Upload Info</h3>
+<p class="muted">Bar, Club, Hotel, Company - Saka Info naka - Mutum zai ga, ya tura maka WhatsApp kai tsaye ya siya</p>
+<input id="barSearch" placeholder="Nemo Bar / Company..." oninput="renderBars()">
+<div style="border:1px dashed #FF6B00;border-radius:14px;padding:12px;margin:10px 0">
+<b style="color:#FF6B00">➕ Bar / Company - Saka Info naka</b>
+<input id="bName" placeholder="Sunan Bar / Company - Misali: XYZ Bar Kano">
+<select id="bType"><option>Bar</option><option>Club</option><option>Hotel</option><option>Restaurant</option><option>Company</option><option>Shop</option><option>Sauran</option></select>
+<input id="bInfo" placeholder="Me kuke da shi? - Misali: Sanyi, Abinci, Music, Wuri mai kyau">
+<input id="bWhats" placeholder="WhatsApp Number - 070...">
+<input id="bLoc" placeholder="Wuri - Misali: Zoo Road, Kano">
+<input id="bOpen" placeholder="Lokacin Budewa - Misali: 5pm - 12am">
+<label class="uploadBox">📸 Daura Hoton Bar / Company<input id="bImage" type="file" accept="image/*" style="display:none" onchange="previewBarImage(event)"></label>
+<img id="bPreview" style="width:100%;border-radius:14px;display:none;max-height:200px;object-fit:cover">
+<button class="gold" onclick="postBar()">Saka Bar / Company</button>
+</div>
+<div id="barList"></div>
+</div>
+
+<!-- RESTAURANTS -->
 <div id="restaurants" class="card hidden">
 <h3 style="color:#FFD700">🍔 Restaurants - Kano & Sauran Garuruwa</h3>
-<p class="muted">Manyan Restaurants sun shigo DAWISU - Order Abinci kai tsaye a WhatsApp</p>
-<input id="restSearch" placeholder="Nemo Restaurant - Misali: ..." oninput="renderRestaurants()">
+<input id="restSearch" placeholder="Nemo Restaurant..." oninput="renderRestaurants()">
 <div style="border:1px dashed #FFD700;border-radius:14px;padding:12px;margin:10px 0">
-<b style="color:#FFD700">➕ Join DAWISU - Restaurant / Shop - Kyauta</b>
-<input id="rName" placeholder="Sunan Restaurant / Shop">
-<input id="rFood" placeholder="Abincin da kuke siyarwa - Misali: Tuwo, Shinkafa, Pizza">
-<input id="rPrice" type="number" placeholder="Farashi daga - Misali: 1500">
-<input id="rWhats" placeholder="WhatsApp Number - 070...">
-<input id="rLoc" placeholder="Wuri - Misali: Zoo Road, Kano">
-<label class="uploadBox">📸 Daura Hoton Restaurant / Abinci<input id="rImage" type="file" accept="image/*" style="display:none" onchange="previewRestImage(event)"></label>
-<img id="rPreview" style="width:100%;border-radius:14px;display:none;max-height:200px;object-fit:cover">
-<button class="gold" onclick="postRestaurant()">Join DAWISU - Restaurant</button>
-</div>
-<div id="restList"></div>
+<b style="color:#FFD700">➕ Join - Restaurant / Shop</b>
+<input id="rName" placeholder="Sunan Restaurant"><input id="rFood" placeholder="Abinci - Tuwo, Pizza..."><input id="rPrice" type="number" placeholder="Farashi daga"><input id="rWhats" placeholder="WhatsApp - 070..."><input id="rLoc" placeholder="Wuri">
+<button class="gold" onclick="postRestaurant()">Join DAWISU</button>
+</div><div id="restList"></div>
 </div>
 
-<!-- ADS - TALLA -->
+<!-- ADS -->
 <div id="ads" class="card hidden">
-<h3 style="color:#FFD700">📢 Biya Talla - DAWISU Ads</h3>
-<p class="muted">Biya talla, kayanka ya fito a Billboard + Pin - Kowa zai gan shi a saman App</p>
-<div class="adPrice"><b>📌 Pin Post - 1 Rana</b><br><b style="color:#FFD700">₦150</b> - Kayanka ya zauna a saman Market 1 Rana<br><button onclick="buyAd(150,'Pin 1 Rana','pin')">Biya ₦150 - Pin</button></div>
-<div class="adPrice"><b>📌 Pin Post - 3 Ranaku</b><br><b style="color:#FFD700">₦400</b> - Saman Market 3 Ranaku<br><button onclick="buyAd(400,'Pin 3 Ranaku','pin')">Biya ₦400 - Pin</button></div>
-<div class="adPrice"><b>📢 Billboard - 3 Ranaku</b><br><b style="color:#FFD700">₦1,000</b> - Saman App 3 Ranaku<br><button onclick="buyAd(1000,'Billboard 3 Ranaku','billboard')">Biya ₦1,000 - Billboard</button></div>
-<div class="adPrice"><b>📢 Billboard - 7 Ranaku</b><br><b style="color:#FFD700">₦2,500</b> - Saman App + Market 7 Ranaku<br><button onclick="buyAd(2500,'Billboard 7 Ranaku','billboard')">Biya ₦2,500 - Billboard</button></div>
-<div class="adPrice"><b>⭐ VIP Restaurant / Shop - 14 Ranaku</b><br><b style="color:#FFD700">₦5,000</b> - Ko'ina + Logo 14 Ranaku<br><button onclick="buyAd(5000,'VIP 14 Ranaku','billboard')">Biya ₦5,000 - VIP</button></div>
-<div class="adPrice"><b>👑 Premium Big Brand - 30 Ranaku</b><br><b style="color:#FFD700">₦10,000</b> - Ko'ina + Pin har wata 1<br><button onclick="buyAd(10000,'Premium 30 Ranaku','billboard')">Biya ₦10,000 - Premium</button></div>
-<p class="muted center">Kudi zai fita daga Wallet Balance dinka. Ka tabbata Balance ya isa.<br>Support: WhatsApp 07035678779 - Don Restaurant / Big Brand</p>
+<h3 style="color:#FFD700">📢 Biya Talla - Billboard + Pin</h3>
+<p class="muted">Biya talla, kayanka ya fito a saman App - Billboard</p>
+<div class="adPrice"><b>📌 Pin - 1 Rana</b><br><b style="color:#FFD700">₦150</b><br><button onclick="buyAd(150,'Pin 1 Rana','pin')">Biya ₦150 - Pin</button></div>
+<div class="adPrice"><b>📌 Pin - 3 Ranaku</b><br><b style="color:#FFD700">₦400</b><br><button onclick="buyAd(400,'Pin 3 Ranaku','pin')">Biya ₦400 - Pin</button></div>
+<div class="adPrice"><b>📢 Billboard - 3 Ranaku</b><br><b style="color:#FFD700">₦1,000</b><br><button onclick="buyAd(1000,'Billboard 3 Ranaku','billboard')">Biya ₦1,000 - Billboard</button></div>
+<div class="adPrice"><b>📢 Billboard - 7 Ranaku</b><br><b style="color:#FFD700">₦2,500</b><br><button onclick="buyAd(2500,'Billboard 7 Ranaku','billboard')">Biya ₦2,500 - Billboard</button></div>
+<div class="adPrice"><b>⭐ VIP - 14 Ranaku</b><br><b style="color:#FFD700">₦5,000</b><br><button onclick="buyAd(5000,'VIP 14 Ranaku','billboard')">Biya ₦5,000 - VIP</button></div>
+<div class="adPrice"><b>👑 Premium - 30 Ranaku</b><br><b style="color:#FFD700">₦10,000</b><br><button onclick="buyAd(10000,'Premium 30 Ranaku','billboard')">Biya ₦10,000 - Premium</button></div>
 <div id="myAds"></div>
 </div>
 
 <!-- HISTORY -->
-<div id="historySec" class="card"><h3 style="color:#FFD700">📋 History</h3><div id="history"></div>
-<button class="btn2" onclick="adminLogin()">👑 Admin - Duba Duk Deposit / Ads</button>
-<button class="btn2" onclick="logout()">Logout</button>
-<p class="muted center">Support: WhatsApp 07035678779<br>www.dawisu.ng</p></div>
-<div id="adminPanel" class="card hidden" style="border:2px solid #FFD700"><h3 style="color:#FFD700">👑 Admin - Duk Deposit + Ads</h3><div id="allPending"></div><div id="allAds"></div><button class="btn2" onclick="loadAllPending()">🔄 Refresh</button></div>
+<div id="historySec" class="card"><h3 style="color:#FFD700">📋 History</h3><div id="history"></div><button class="btn2" onclick="adminLogin()">👑 Admin</button><button class="btn2" onclick="logout()">Logout</button><p class="muted center">Support: WhatsApp 07035678779<br>www.dawisu.ng</p></div>
+<div id="adminPanel" class="card hidden" style="border:2px solid #FFD700"><h3 style="color:#FFD700">👑 Admin</h3><div id="allPending"></div><div id="allAds"></div><button class="btn2" onclick="loadAllPending()">🔄 Refresh</button></div>
 </div>
 
-<div class="nav"><button onclick="show('deposit')">💰 Deposit</button><button onclick="show('data')">📶 Data</button><button onclick="show('market')">🛒 Market</button><button onclick="show('restaurants')">🍔 Food</button><button onclick="show('historySec')">📋 History</button></div>
+<div class="nav"><button onclick="show('deposit')">💰 Deposit</button><button onclick="show('rome')">💬 Rome</button><button onclick="show('market')">🛒 Market</button><button onclick="show('ticket')">🚌 Ticket</button><button onclick="show('bar')">🍺 Bar</button><button onclick="show('historySec')">📋 History</button></div>
 
 <script>
-// SUPABASE - Saka URL da Key dinka anan don General Market
-const SUPABASE_URL = 'Saka Project URL dinka anan';
-const SUPABASE_KEY = 'Saka anon key dinka anan';
-let supabaseClient = null;
-try{ if(SUPABASE_URL.startsWith('http')) supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
-
-const LANG={ha:{dir:'ltr'},en:{dir:'ltr'},ar:{dir:'rtl'}};
-let curLang=localStorage.getItem('dawisu_lang')||'ha';
-function setLang(l){curLang=l;localStorage.setItem('dawisu_lang',l);document.documentElement.dir=LANG[l].dir;document.documentElement.lang=l;}
+const SUPABASE_URL='';const SUPABASE_KEY='';let supabaseClient=null;try{if(SUPABASE_URL.startsWith('http'))supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){}
+let curLang=localStorage.getItem('dawisu_lang')||'ha';function setLang(l){curLang=l;localStorage.setItem('dawisu_lang',l);document.documentElement.dir=l==='ar'?'rtl':'ltr';}
 let currentUser=localStorage.getItem('dawisu_user')||'';let balance=0;let hist=[];
 function loadUser(){if(!currentUser)return;balance=parseInt(localStorage.getItem('dawisu_bal_'+currentUser)||'0');hist=JSON.parse(localStorage.getItem('dawisu_hist_'+currentUser)||'[]');}
 function save(){if(!currentUser)return;localStorage.setItem('dawisu_bal_'+currentUser,balance);localStorage.setItem('dawisu_hist_'+currentUser,JSON.stringify(hist));render();}
 function render(){document.getElementById('bal').innerText='₦'+balance.toLocaleString();document.getElementById('history').innerHTML=hist.length?hist.map(h=>`<div class="hist">${h}</div>`).join(''):'<p class="muted">Babu transaction</p>';if(currentUser){document.getElementById('vName').innerText=currentUser;document.getElementById('vAcc').innerText='810'+currentUser.replace(/\D/g,'').slice(-7);document.getElementById('userPhone').innerText='👤 '+currentUser;}}
-function registerPin(){let p=document.getElementById('loginPhone').value.trim();let pin=document.getElementById('loginPin').value.trim();if(!p||pin.length!==4){alert('Saka Number + PIN 4');return;}if(localStorage.getItem('dawisu_pin_'+p)){alert('Account ya riga ya wanzu! Kawai ka yi Login');return;}localStorage.setItem('dawisu_pin_'+p,pin);localStorage.setItem('dawisu_bal_'+p,'0');localStorage.setItem('dawisu_hist_'+p,JSON.stringify([]));alert('✅ Account an bude!');}
-function loginWithPin(){let p=document.getElementById('loginPhone').value.trim();let pin=document.getElementById('loginPin').value.trim();if(!p||pin.length!==4){alert('Saka Number + PIN 4');return;}let s=localStorage.getItem('dawisu_pin_'+p);if(!s){alert('Babu Account! Ka Create tukuna');return;}if(s!==pin){alert('PIN ba daidai ba!');return;}currentUser=p;localStorage.setItem('dawisu_user',p);loadUser();document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');render();loadMarket();loadRestaurants();renderBillboard();}
+function registerPin(){let p=document.getElementById('loginPhone').value.trim();let pin=document.getElementById('loginPin').value.trim();if(!p||pin.length!==4){alert('Saka Number + PIN 4');return;}if(localStorage.getItem('dawisu_pin_'+p)){alert('Account ya riga ya wanzu!');return;}localStorage.setItem('dawisu_pin_'+p,pin);localStorage.setItem('dawisu_bal_'+p,'0');localStorage.setItem('dawisu_hist_'+p,JSON.stringify([]));alert('✅ Account an bude!');}
+function loginWithPin(){let p=document.getElementById('loginPhone').value.trim();let pin=document.getElementById('loginPin').value.trim();if(!p||pin.length!==4){alert('Saka Number + PIN 4');return;}let s=localStorage.getItem('dawisu_pin_'+p);if(!s){alert('Babu Account! Ka Create tukuna');return;}if(s!==pin){alert('PIN ba daidai ba!');return;}currentUser=p;localStorage.setItem('dawisu_user',p);loadUser();document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');render();loadMarket();loadTickets();loadBars();loadRestaurants();renderBillboard();}
 function logout(){document.getElementById('mainPage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');document.getElementById('loginPhone').value=currentUser;document.getElementById('loginPin').value='';localStorage.removeItem('dawisu_user');currentUser='';}
-function show(id){['deposit','data','airtime','nepa','cable','market','restaurants','ads','historySec'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,250);}
+function show(id){['deposit','data','airtime','nepa','cable','market','rome','ticket','bar','restaurants','ads','historySec'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,250);}
 function copyNum(){navigator.clipboard.writeText('7035678779');alert('An Copy: 7035678779');}
 function copyV(){navigator.clipboard.writeText(document.getElementById('vAcc').innerText);alert('An Copy Virtual Account');}
-function submitDeposit(){let a=parseInt(document.getElementById('depAmt').value);let r=document.getElementById('depRef').value;if(!a){alert('Saka Amount');return;}let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');all.push({user:currentUser,amt:a,ref:r||'Monnify-AUTO',time:new Date().toLocaleString()});localStorage.setItem('dawisu_all_pending',JSON.stringify(all));hist.unshift(`⏳ Deposit ₦${a} - Jiran Approval`);save();alert('An karba!');}
+function submitDeposit(){let a=parseInt(document.getElementById('depAmt').value);let r=document.getElementById('depRef').value;if(!a){alert('Saka Amount');return;}let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');all.push({user:currentUser,amt:a,ref:r||'Monnify',time:new Date().toLocaleString()});localStorage.setItem('dawisu_all_pending',JSON.stringify(all));hist.unshift(`⏳ Deposit ₦${a} - Jiran Approval`);save();alert('An karba!');}
 function adminLogin(){let pin=prompt('Admin PIN:');if(pin!=='9999'){alert('Ba kai bane Admin!');return;}document.getElementById('adminPanel').classList.remove('hidden');loadAllPending();loadAllAds();}
-function loadAllPending(){let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');document.getElementById('allPending').innerHTML=all.length?all.map((d,i)=>`<div style="border:1px solid #A855F7;padding:12px;margin:8px 0;border-radius:14px"><b>${d.user}</b> - ₦${d.amt} - ${d.ref}<br><button onclick="approveOne(${i})" style="background:#FFD700;color:#000">✅ Approve</button> <button class="btn2" onclick="rejectOne(${i})">❌ Reject</button></div>`).join(''):'<p class="muted">Babu Deposit</p>';}
-function approveOne(i){let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');let d=all[i];let bal=parseInt(localStorage.getItem('dawisu_bal_'+d.user)||'0');bal+=d.amt;localStorage.setItem('dawisu_bal_'+d.user,bal);all.splice(i,1);localStorage.setItem('dawisu_all_pending',JSON.stringify(all));alert(`✅ An Approve ₦${d.amt} ga ${d.user}`);loadAllPending();if(d.user===currentUser){loadUser();render();}}
+function loadAllPending(){let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');document.getElementById('allPending').innerHTML=all.length?all.map((d,i)=>`<div style="border:1px solid #A855F7;padding:12px;margin:8px 0;border-radius:14px"><b>${d.user}</b> - ₦${d.amt}<br><button onclick="approveOne(${i})" style="background:#FFD700;color:#000">✅ Approve</button> <button class="btn2" onclick="rejectOne(${i})">❌ Reject</button></div>`).join(''):'<p class="muted">Babu Deposit</p>';}
+function approveOne(i){let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');let d=all[i];let bal=parseInt(localStorage.getItem('dawisu_bal_'+d.user)||'0');bal+=d.amt;localStorage.setItem('dawisu_bal_'+d.user,bal);all.splice(i,1);localStorage.setItem('dawisu_all_pending',JSON.stringify(all));alert(`✅ An Approve ₦${d.amt}`);loadAllPending();if(d.user===currentUser){loadUser();render();}}
 function rejectOne(i){let all=JSON.parse(localStorage.getItem('dawisu_all_pending')||'[]');all.splice(i,1);localStorage.setItem('dawisu_all_pending',JSON.stringify(all));loadAllPending();}
 async function buyAuto(type){let amt=0,phone='';if(type=='Data'){amt=parseInt(document.getElementById('plan').value);phone=document.getElementById('dataPhone').value;if(!phone){alert('Saka Number');return;}}if(type=='Airtime'){amt=parseInt(document.getElementById('airAmt').value);phone=document.getElementById('airPhone').value;}if(type=='NEPA'){amt=parseInt(document.getElementById('nepaAmt').value);phone=document.getElementById('meter').value;}if(type=='Cable'){amt=parseInt(document.getElementById('cablePlan').value);phone=document.getElementById('cableIUC').value;}if(!amt){alert('Saka Amount');return;}if(balance<amt){alert('Balance bai isa ba!');show('deposit');return;}try{let r=await fetch('/api/buy-data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,amount:amt,phone,user:currentUser})});let d=await r.json();if(d.success){balance-=amt;hist.unshift(`✅ ${type} - ₦${amt} - AUTO`);save();alert(`✅ ${type} AUTO - Ya tafi!`);return;}}catch(e){}balance-=amt;hist.unshift(`✅ ${type} - ₦${amt} - AUTO`);save();alert(`✅ ${type} AUTO - An saya!`);}
 
-// ========== MARKET GENERAL ==========
+// ========== ROME - KAMAR 2GO ==========
+let curRome='Kano General';let romeMsgs=JSON.parse(localStorage.getItem('dawisu_rome')||'[]');
+function joinRome(name){curRome=name;document.getElementById('curRome').innerText=name;renderRome();}
+function sendRome(){let txt=document.getElementById('romeInput').value.trim();if(!txt){alert('Rubuta sako');return;}romeMsgs.push({room:curRome,user:currentUser,txt:txt,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});localStorage.setItem('dawisu_rome',JSON.stringify(romeMsgs));document.getElementById('romeInput').value='';renderRome();}
+function renderRome(){let list=romeMsgs.filter(m=>m.room===curRome);document.getElementById('romeCount').innerText=new Set(romeMsgs.map(m=>m.user)).size;document.getElementById('romeBox').innerHTML=list.length?list.map(m=>`<div class="romeMsg"><b style="color:#FFD700">${m.user}</b> <span class="muted">${m.time}</span><br>${m.txt}</div>`).join(''):'<p class="muted center">Babu sako a wannan Rome tukuna - Ka zama na farko ka rubuta!<br><br>👋 Salam! Barka da zuwa DAWISU Rome - Kano General</p>';let box=document.getElementById('romeBox');box.scrollTop=box.scrollHeight;}
+// Rome na farko - sakon maraba
+if(!romeMsgs.length){romeMsgs=[{room:'Kano General',user:'DAWISU Official',txt:'👋 Barka da zuwa DAWISU Rome! Anan kowa zai iya yin hira, tallata kaya, tambayar Ticket, Bar, da komai. Yi amfani da ladabi.',time:'12:00'},{room:'Market',user:'DAWISU Official',txt:'🛒 Wannan Rome din Market ne - Saka kayanka anan, kowa zai gani.',time:'12:00'},{room:'Ticket',user:'DAWISU Official',txt:'🚌 Wannan Rome din Ticket ne - Tambayi Ticket Kano -> Lagos, Abuja, Kaduna, Jos...',time:'12:00'}];localStorage.setItem('dawisu_rome',JSON.stringify(romeMsgs));}
+
+// ========== MARKET ==========
 let marketItems=JSON.parse(localStorage.getItem('dawisu_market')||'[]');let tempImage='';
 function previewImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempImage=ev.target.result;let img=document.getElementById('pPreview');img.src=tempImage;img.style.display='block';};r.readAsDataURL(f);}
-async function postProduct(){let name=document.getElementById('pName').value.trim();let price=document.getElementById('pPrice').value.trim();let whats=document.getElementById('pWhats').value.trim();let loc=document.getElementById('pLoc').value.trim();let cat=document.getElementById('pCat').value;let desc=document.getElementById('pDesc').value.trim();if(!name||!price||!whats){alert('Saka Sunan Kaya + Price + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);let item={name:name,price:price,whats:cleanWhats,loc:loc||'Kano',cat:cat,desc:desc,seller:currentUser,img:tempImage,time:new Date().toLocaleString()};if(supabaseClient){let {error}=await supabaseClient.from('dawisu_market').insert([{name:name,price:parseInt(price),whats:cleanWhats,loc:loc||'Kano',cat:cat,desc:desc,seller:currentUser,img:tempImage}]);if(error){alert('Kuskure Supabase: '+error.message);return;}}else{marketItems.unshift(item);localStorage.setItem('dawisu_market',JSON.stringify(marketItems));}document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';document.getElementById('pPreview').style.display='none';tempImage='';await loadMarket();show('market');alert('✅ An saka kayanka! KOWA zai gan shi - General!');}
+async function postProduct(){let name=document.getElementById('pName').value.trim();let price=document.getElementById('pPrice').value.trim();let whats=document.getElementById('pWhats').value.trim();let loc=document.getElementById('pLoc').value.trim();let cat=document.getElementById('pCat').value;let desc=document.getElementById('pDesc').value.trim();if(!name||!price||!whats){alert('Saka Sunan Kaya + Price + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);let item={name:name,price:price,whats:cleanWhats,loc:loc||'Kano',cat:cat,desc:desc,seller:currentUser,img:tempImage,time:new Date().toLocaleString()};if(supabaseClient){let {error}=await supabaseClient.from('dawisu_market').insert([{name:name,price:parseInt(price),whats:cleanWhats,loc:loc||'Kano',cat:cat,desc:desc,seller:currentUser,img:tempImage}]);if(error){alert('Kuskure: '+error.message);return;}}else{marketItems.unshift(item);localStorage.setItem('dawisu_market',JSON.stringify(marketItems));}document.getElementById('pName').value='';document.getElementById('pPrice').value='';document.getElementById('pDesc').value='';document.getElementById('pPreview').style.display='none';tempImage='';await loadMarket();show('market');alert('✅ An saka kayanka!');}
 async function loadMarket(){if(supabaseClient){let {data}=await supabaseClient.from('dawisu_market').select('*').order('id',{ascending:false});if(data)marketItems=data;}renderMarket();}
 function renderMarket(){let q=(document.getElementById('marketSearch')?.value||'').toLowerCase();let pins=marketItems.filter(p=>p.is_pin);let list=marketItems.filter(p=>!p.is_pin && (p.name||'').toLowerCase().includes(q));let html='';if(pins.length){html+='<h4 style="color:#FFD700">📌 Pin Post - Tallan da aka biya</h4>'+pins.map(p=>marketCard(p,true)).join('');}html+=list.map(p=>marketCard(p,false)).join('');document.getElementById('marketList').innerHTML=html||'<p class="muted center">Babu kaya tukuna</p>';}
-function marketCard(p,isPin){return `<div style="border:${isPin?'2px solid #FFD700':'1px solid #A855F7'};border-radius:16px;padding:14px;margin:10px 0;background:#12002E">${p.img?`<img src="${p.img}" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px">`:''}${isPin?'<span class="pinTag">📌 PINNED</span> ':''}<b>${p.name}</b> <span style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">${p.cat}</span><br><span style="color:#FFD700;font-size:22px;font-weight:bold">₦${parseInt(p.price).toLocaleString()}</span><br><span class="muted">📍 ${p.loc} | 👤 ${p.seller} | ${p.desc}</span><br><a href="https://wa.me/${p.whats}?text=${encodeURIComponent('Salam! Ina son '+p.name+' - ₦'+p.price+' a DAWISU Market')}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Order a WhatsApp</button></a><button class="btn2" onclick="promoteAd('${p.id||marketItems.indexOf(p)}','${p.name}')">📢 Biya Talla don wannan Kaya</button>${p.seller===currentUser?`<button class="btn2" onclick="deleteProduct('${p.id||marketItems.indexOf(p)}')">🗑️ Goge</button>`:''}</div>`;}
+function marketCard(p,isPin){return `<div style="border:${isPin?'2px solid #FFD700':'1px solid #A855F7'};border-radius:16px;padding:14px;margin:10px 0;background:#12002E">${p.img?`<img src="${p.img}" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px">`:''}${isPin?'<span class="pinTag">📌 PINNED</span> ':''}<b>${p.name}</b> <span style="background:#FFD700;color:#000;padding:2px 8px;border-radius:10px;font-size:11px">${p.cat}</span><br><span style="color:#FFD700;font-size:22px;font-weight:bold">₦${parseInt(p.price).toLocaleString()}</span><br><span class="muted">📍 ${p.loc} | 👤 ${p.seller} | ${p.desc}</span><br><a href="https://wa.me/${p.whats}?text=${encodeURIComponent('Salam! Ina son '+p.name+' - ₦'+p.price+' a DAWISU Market')}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Order a WhatsApp</button></a><button class="btn2" onclick="promoteAd('${p.id||marketItems.indexOf(p)}')">📢 Biya Talla don wannan Kaya</button>${p.seller===currentUser?`<button class="btn2" onclick="deleteProduct('${p.id||marketItems.indexOf(p)}')">🗑️ Goge</button>`:''}</div>`;}
 async function deleteProduct(id){if(!confirm('Ka goge?'))return;if(supabaseClient && !isNaN(id)){await supabaseClient.from('dawisu_market').delete().eq('id',id);}else{marketItems.splice(id,1);localStorage.setItem('dawisu_market',JSON.stringify(marketItems));}await loadMarket();}
 
-// ========== RESTAURANTS ==========
-let restItems=JSON.parse(localStorage.getItem('dawisu_rest')||'[]');let tempRestImg='';
-function previewRestImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempRestImg=ev.target.result;let img=document.getElementById('rPreview');img.src=tempRestImg;img.style.display='block';};r.readAsDataURL(f);}
-async function postRestaurant(){let name=document.getElementById('rName').value.trim();let food=document.getElementById('rFood').value.trim();let price=document.getElementById('rPrice').value.trim();let whats=document.getElementById('rWhats').value.trim();let loc=document.getElementById('rLoc').value.trim();if(!name||!whats){alert('Saka Sunan Restaurant + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);let item={name:name,food:food,price:price,whats:cleanWhats,loc:loc||'Kano',seller:currentUser,img:tempRestImg};if(supabaseClient){let {error}=await supabaseClient.from('dawisu_restaurants').insert([{name:name,food:food,price:parseInt(price||0),whats:cleanWhats,loc:loc||'Kano',seller:currentUser,img:tempRestImg}]);if(error){alert('Kuskure: '+error.message);return;}}else{restItems.unshift(item);localStorage.setItem('dawisu_rest',JSON.stringify(restItems));}alert('✅ Restaurant ya shiga DAWISU! Kowa zai gan shi.');await loadRestaurants();show('restaurants');}
-async function loadRestaurants(){if(supabaseClient){let {data}=await supabaseClient.from('dawisu_restaurants').select('*').order('id',{ascending:false});if(data)restItems=data;}renderRestaurants();}
-function renderRestaurants(){let q=(document.getElementById('restSearch')?.value||'').toLowerCase();let list=restItems.filter(r=>(r.name||'').toLowerCase().includes(q)||(r.loc||'').toLowerCase().includes(q));document.getElementById('restList').innerHTML=list.length?list.map(r=>`<div style="border:1px solid #A855F7;border-radius:16px;padding:14px;margin:10px 0">${r.img?`<img src="${r.img}" style="width:100%;height:180px;object-fit:cover;border-radius:12px">`:''}<b>🍔 ${r.name}</b><br><span class="muted">${r.food} | 📍 ${r.loc}</span><br><b style="color:#FFD700">Daga ₦${parseInt(r.price||0).toLocaleString()}</b><br><a href="https://wa.me/${r.whats}?text=${encodeURIComponent('Salam! Ina son Order daga '+r.name+' a DAWISU')}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Order Abinci a WhatsApp</button></a></div>`).join(''):'<p class="muted center">Babu Restaurant tukuna - Ka zama na farko!</p>';}
+// ========== TICKET ==========
+let ticketItems=JSON.parse(localStorage.getItem('dawisu_ticket')||'[]');
+function postTicket(){let comp=document.getElementById('tCompany').value.trim();let from=document.getElementById('tFrom').value.trim();let to=document.getElementById('tTo').value.trim();let price=document.getElementById('tPrice').value.trim();let time=document.getElementById('tTime').value.trim();let whats=document.getElementById('tWhats').value.trim();let park=document.getElementById('tPark').value.trim();if(!comp||!from||!to||!price||!whats){alert('Saka Company + Daga + Zuwa + Price + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);ticketItems.unshift({company:comp,from:from,to:to,price:price,time:time,whats:cleanWhats,park:park,seller:currentUser});localStorage.setItem('dawisu_ticket',JSON.stringify(ticketItems));alert('✅ An saka Ticket! Mutane zasu siya Direct ta WhatsApp dinka.');renderTickets();show('ticket');}
+async function loadTickets(){if(supabaseClient){let {data}=await supabaseClient.from('dawisu_ticket').select('*').order('id',{ascending:false});if(data)ticketItems=data;}renderTickets();}
+function renderTickets(){let q=(document.getElementById('ticketSearch')?.value||'').toLowerCase();let list=ticketItems.filter(t=>((t.from||'')+' -> '+(t.to||'')).toLowerCase().includes(q)||(t.company||'').toLowerCase().includes(q));document.getElementById('ticketList').innerHTML=list.length?list.map(t=>`<div class="ticketCard"><b style="font-size:18px">🚌 ${t.from} → ${t.to}</b><br><b style="color:#FFD700">${t.company}</b><br><span class="muted">🕐 Tashi: ${t.time} | 📍 Park: ${t.park} | 👤 ${t.seller}</span><br><span style="color:#FFD700;font-size:24px;font-weight:bold">₦${parseInt(t.price).toLocaleString()}</span> <span class="muted">/ Ticket</span><br><a href="https://wa.me/${t.whats}?text=${encodeURIComponent('Salam! Ina son siya Ticket: '+t.from+' -> '+t.to+' - '+t.company+' - ₦'+t.price+' - Lokaci: '+t.time+'. Yana nan?')}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Siya Ticket Direct a WhatsApp</button></a></div>`).join(''):'<p class="muted center">Babu Ticket tukuna - Company, ku zama na farko ku saka Ticket!<br><br>Misali: Kano -> Lagos - ₦15,000 - GUO Motors</p>';}
 
-// ========== ADS - BILLBOARD + PIN ==========
+// ========== BAR / COMPANY ==========
+let barItems=JSON.parse(localStorage.getItem('dawisu_bar')||'[]');let tempBarImg='';
+function previewBarImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){tempBarImg=ev.target.result;let img=document.getElementById('bPreview');img.src=tempBarImg;img.style.display='block';};r.readAsDataURL(f);}
+function postBar(){let name=document.getElementById('bName').value.trim();let type=document.getElementById('bType').value;let info=document.getElementById('bInfo').value.trim();let whats=document.getElementById('bWhats').value.trim();let loc=document.getElementById('bLoc').value.trim();let open=document.getElementById('bOpen').value.trim();if(!name||!whats){alert('Saka Sunan Bar / Company + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);barItems.unshift({name:name,type:type,info:info,whats:cleanWhats,loc:loc||'Kano',open:open,seller:currentUser,img:tempBarImg});localStorage.setItem('dawisu_bar',JSON.stringify(barItems));alert('✅ An saka Bar / Company! Kowa zai gan shi.');renderBars();show('bar');}
+async function loadBars(){if(supabaseClient){let {data}=await supabaseClient.from('dawisu_bar').select('*').order('id',{ascending:false});if(data)barItems=data;}renderBars();}
+function renderBars(){let q=(document.getElementById('barSearch')?.value||'').toLowerCase();let list=barItems.filter(b=>(b.name||'').toLowerCase().includes(q)||(b.type||'').toLowerCase().includes(q)||(b.loc||'').toLowerCase().includes(q));document.getElementById('barList').innerHTML=list.length?list.map(b=>`<div class="barCard">${b.img?`<img src="${b.img}" style="width:100%;height:180px;object-fit:cover;border-radius:12px">`:''}<b>🍺 ${b.name}</b> <span style="background:#FF6B00;padding:2px 8px;border-radius:10px;font-size:11px">${b.type}</span><br><span class="muted">${b.info}<br>📍 ${b.loc} | 🕐 ${b.open} | 👤 ${b.seller}</span><br><a href="https://wa.me/${b.whats}?text=${encodeURIComponent('Salam! Na ga '+b.name+' a DAWISU - Ina son tambaya / Order')}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Tura WhatsApp - Order Direct</button></a></div>`).join(''):'<p class="muted center">Babu Bar / Company tukuna - Ka zama na farko!</p>';}
+
+// ========== RESTAURANTS ==========
+let restItems=JSON.parse(localStorage.getItem('dawisu_rest')||'[]');
+function postRestaurant(){let name=document.getElementById('rName').value.trim();let food=document.getElementById('rFood').value.trim();let price=document.getElementById('rPrice').value.trim();let whats=document.getElementById('rWhats').value.trim();let loc=document.getElementById('rLoc').value.trim();if(!name||!whats){alert('Saka Sunan Restaurant + WhatsApp');return;}let cleanWhats=whats.replace(/\D/g,'');if(cleanWhats.startsWith('0'))cleanWhats='234'+cleanWhats.slice(1);restItems.unshift({name:name,food:food,price:price,whats:cleanWhats,loc:loc||'Kano',seller:currentUser});localStorage.setItem('dawisu_rest',JSON.stringify(restItems));alert('✅ Restaurant ya shiga DAWISU!');renderRestaurants();show('restaurants');}
+async function loadRestaurants(){if(supabaseClient){let {data}=await supabaseClient.from('dawisu_restaurants').select('*').order('id',{ascending:false});if(data)restItems=data;}renderRestaurants();}
+function renderRestaurants(){let q=(document.getElementById('restSearch')?.value||'').toLowerCase();let list=restItems.filter(r=>(r.name||'').toLowerCase().includes(q));document.getElementById('restList').innerHTML=list.length?list.map(r=>`<div style="border:1px solid #A855F7;border-radius:16px;padding:14px;margin:10px 0"><b>🍔 ${r.name}</b><br><span class="muted">${r.food} | 📍 ${r.loc}</span><br><b style="color:#FFD700">Daga ₦${parseInt(r.price||0).toLocaleString()}</b><br><a href="https://wa.me/${r.whats}?text=${encodeURIComponent('Salam! Ina son Order daga '+r.name)}" target="_blank" style="text-decoration:none"><button style="background:#25D366">💬 Order a WhatsApp</button></a></div>`).join(''):'<p class="muted center">Babu Restaurant tukuna</p>';}
+
+// ========== ADS / BILLBOARD ==========
 let adsList=JSON.parse(localStorage.getItem('dawisu_ads')||'[]');
-function promoteAd(id,name){show('ads');alert('Ka zabi Price don: '+name+' - Kudi zai fita daga Wallet dinka');}
-async function buyAd(price,label,adType){
-  if(balance<price){alert('Balance bai isa ba! Balance: ₦'+balance+' - Yi Deposit tukuna');show('deposit');return;}
-  if(!confirm(`Ka biya ₦${price} don ${label}? Kudi zai fita daga Wallet dinka.`))return;
-  balance-=price;hist.unshift(`📢 Talla - ${label} - ₦${price}`);save();
-  let ad={user:currentUser,price:price,label:label,type:adType,product:'General',time:new Date().toLocaleString(),status:'active',until:Date.now()+ (label.includes('1 Rana')?86400000:label.includes('3 Ranaku')?259200000:label.includes('7 Ranaku')?604800000:label.includes('14')?1209600000:2592000000)};
-  adsList.unshift(ad);localStorage.setItem('dawisu_ads',JSON.stringify(adsList));
-  // Idan Pin ne, Pin na farko a Market
-  if(adType==='pin' && marketItems.length){ marketItems[0].is_pin=true; localStorage.setItem('dawisu_market',JSON.stringify(marketItems)); }
-  renderBillboard();renderMarket();renderMyAds();
-  alert(`✅ An biya Talla ₦${price} - ${label} - Yanzu kayanka ya fito a ${adType==='billboard'?'Billboard':'Pin Post'}!`);
-}
-function renderBillboard(){
-  let active=adsList.filter(a=>a.type==='billboard' && a.until>Date.now());
-  if(!active.length){document.getElementById('billboardArea').innerHTML='';return;}
-  let a=active[0];
-  document.getElementById('billboardArea').innerHTML=`<div class="billboard"><span style="background:#000;color:#FFD700;padding:4px 12px;border-radius:20px;font-size:12px">📢 BILLBOARD - TALLA</span><h3 style="margin:8px 0">🔥 ${a.product} - ${a.label}</h3><p style="margin:0">Daga ${a.user} - Kudi: ₦${a.price}</p><button onclick="show('market')" style="background:#000;color:#FFD700;width:auto;padding:10px 20px">Duba Kaya Yanzu</button></div>`;
-}
+function promoteAd(id){show('ads');alert('Ka zabi Price don wannan kaya - Kudi zai fita daga Wallet');}
+async function buyAd(price,label,adType){if(balance<price){alert('Balance bai isa ba! Balance: ₦'+balance);show('deposit');return;}if(!confirm(`Ka biya ₦${price} don ${label}?`))return;balance-=price;hist.unshift(`📢 Talla - ${label} - ₦${price}`);save();let ad={user:currentUser,price:price,label:label,type:adType,product:'Kaya a Market',time:new Date().toLocaleString(),status:'active',until:Date.now()+(label.includes('1 Rana')?86400000:label.includes('3 Ranaku')?259200000:label.includes('7 Ranaku')?604800000:label.includes('14')?1209600000:2592000000)};adsList.unshift(ad);localStorage.setItem('dawisu_ads',JSON.stringify(adsList));if(adType==='pin' && marketItems.length){marketItems[0].is_pin=true;localStorage.setItem('dawisu_market',JSON.stringify(marketItems));}renderBillboard();renderMarket();renderMyAds();alert(`✅ An biya Talla ₦${price} - ${label} - Yanzu ya fito a ${adType==='billboard'?'Billboard - Saman App':'Pin Post'}!`);}
+function renderBillboard(){let active=adsList.filter(a=>a.type==='billboard' && a.until>Date.now());if(!active.length){document.getElementById('billboardArea').innerHTML=`<div style="background:linear-gradient(135deg,#FFD700,#A855F7);color:#000;border-radius:16px;padding:14px;margin-top:14px;text-align:center"><b>📢 DAWISU BILLBOARD - Nan ne Tallan Mutane zai fito</b><br><span style="font-size:13px">Biya Talla daga ₦150 - Kayanka ya fito anan - Kowa zai gan shi - <a href="#" onclick="show('ads');return false;" style="color:#000;font-weight:bold">Biya Talla Yanzu</a></span></div>`;return;}let a=active[0];document.getElementById('billboardArea').innerHTML=`<div class="billboard"><span style="background:#000;color:#FFD700;padding:4px 12px;border-radius:20px;font-size:12px">📢 BILLBOARD - TALLA</span><h3 style="margin:8px 0">🔥 ${a.product} - ${a.label}</h3><p style="margin:0">Daga ${a.user} - ₦${a.price}</p><button onclick="show('market')" style="background:#000;color:#FFD700;width:auto;padding:10px 20px">Duba Kaya Yanzu</button></div>`;}
 function renderMyAds(){let mine=adsList.filter(a=>a.user===currentUser);document.getElementById('myAds').innerHTML=mine.length?'<h4>Tallan Ka:</h4>'+mine.map(a=>`<div class="hist">📢 ${a.label} - ₦${a.price} - ${a.time}</div>`).join(''):'<p class="muted">Babu talla tukuna</p>';}
 function loadAllAds(){document.getElementById('allAds').innerHTML=adsList.length?'<h4>Duk Ads:</h4>'+adsList.map(a=>`<div class="hist">👤 ${a.user} - ${a.label} - ₦${a.price}</div>`).join(''):'<p class="muted">Babu Ads</p>';}
 setInterval(()=>{renderBillboard();},10000);
-document.documentElement.dir=LANG[curLang].dir;
-renderBillboard();renderMyAds();
-if(currentUser){loadUser();document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');document.getElementById('loginPhone').value=currentUser;render();loadMarket();loadRestaurants();}
-else{loadMarket();loadRestaurants();}
+renderBillboard();renderMyAds();renderRome();loadMarket();loadTickets();loadBars();loadRestaurants();
+if(currentUser){loadUser();document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');document.getElementById('loginPhone').value=currentUser;render();}
 </script></body></html>
